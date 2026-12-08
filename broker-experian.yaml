@@ -1,0 +1,26 @@
+{
+  "id": "experian",
+  "name": "Experian · U.S. Consumer Privacy",
+  "category": "risk",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.experian.com/privacy/us-consumer-data-privacy-policy",
+  "notes": {
+    "en": "Experian explains deletion and sale/sharing opt-out under applicable state rules. The opt-out does not change a credit report or credit score.",
+    "ar": "تشرح Experian الحذف ووقف بيع البيانات أو مشاركتها وفق قواعد الولاية المنطبقة. إيقاف المشاركة لا يغيّر التقرير الائتماني أو درجته."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://www.experian.com/privacy/us-consumer-data-privacy-policy",
+      "method": "instructions"
+    },
+    {
+      "kind": "sale-optout",
+      "url": "https://www.experian.com/privacy/us-consumer-data-privacy-policy",
+      "method": "instructions"
+    }
+  ]
+}

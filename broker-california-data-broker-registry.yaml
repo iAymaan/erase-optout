@@ -1,0 +1,26 @@
+{
+  "id": "california-data-broker-registry",
+  "name": "CalPrivacy · Data Broker Registry",
+  "category": "registry",
+  "regions": [
+    "CA-US",
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://privacy.ca.gov/resources/data-broker-registry/",
+  "notes": {
+    "en": "Official registry for looking up registered data brokers. A registry record is not proof a broker has your data, and looking up a broker is not a privacy request.",
+    "ar": "سجل رسمي للبحث عن الوسطاء المسجلين. إدراج وسيط في السجل لا يعني أنه يملك بياناتك، والبحث لا يقدّم طلب خصوصية."
+  },
+  "actions": [
+    {
+      "kind": "registry",
+      "url": "https://privacy.ca.gov/resources/data-broker-registry/",
+      "method": "instructions",
+      "notes": {
+        "en": "Use the registry to locate official broker information, then check the broker’s current process.",
+        "ar": "ابحث عن معلومات الوسيط الرسمية، ثم تحقّق من إجراءاته الحالية."
+      }
+    }
+  ]
+}

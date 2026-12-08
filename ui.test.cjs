@@ -1,0 +1,86 @@
+// Optional DOM smoke test: install jsdom in tests/ first (see README).
+const {JSDOM,VirtualConsole}=require("jsdom");
+const {test}=require("node:test");
+const {readFile}=require("node:fs/promises");
+const assert=require("node:assert/strict");
+const {join}=require("node:path");
+const root=__dirname;
+async function boot(saved){
+  const html=await readFile(join(root,"index.html"),"utf8");
+  const errors=[];
+  const virtualConsole=new VirtualConsole();
+  virtualConsole.on("jsdomError",e=>errors.push(e));
+  const dom=new JSDOM(html,{url:"https://example.test/erase/",runScripts:"outside-only",virtualConsole});
+  const {window:w}=dom;
+  w.confirm=()=>true;
+  // jsdom does not consistently model the browser's dialog top layer.
+  const dialog=w.document.getElementById("request-dialog");
+  dialog.showModal=()=>dialog.setAttribute("open","");
+  dialog.close=()=>dialog.removeAttribute("open");
+  w.TextEncoder=TextEncoder;
+  w.URL.createObjectURL=()=> "blob:https://example.test/synthetic-blob";
+  w.URL.revokeObjectURL=()=>{};
+  if(saved)w.localStorage.setItem("erase-web-tracker-v1",saved);
+  for(const script of w.document.querySelectorAll('script[src]')){
+    const name=script.getAttribute("src");
+    w.eval(await readFile(join(root,name),"utf8"));
+  }
+  return {w,dom,errors};
+}
+const change=(w,node,value)=>{node.value=value;node.dispatchEvent(new w.Event("change",{bubbles:true}));};
+test("review gate, source handoff, tracker, persistence and language at the HTML entry point",async()=>{
+  const {w,dom,errors}=await boot();
+  const by=id=>w.document.getElementById(id);
+  try{
+    assert.ok(by("cards").querySelectorAll(".card").length>=9);
+    const q=by("query");q.value="PeopleConnect";q.dispatchEvent(new w.Event("input",{bubbles:true}));
+    assert.equal(by("cards").querySelectorAll(".card").length,1);
+    by("cards").querySelector(".actions button").click();
+    assert.equal(by("request-dialog").open,true);
+    assert.equal(by("open-portal").getAttribute("href"),null);
+    assert.equal(by("track-action").disabled,true);
+    assert.match(by("draft-text").value,/listing removal/);
+    by("review-consent").click();
+    assert.equal(by("open-portal").href,"https://suppression.peopleconnect.us/");
+    assert.equal(by("open-portal").rel,"noopener noreferrer");
+    by("track-action").click();
+    assert.equal(by("tracked").textContent,"1");
+    assert.match(by("dialog-message").textContent,/does not mean/);
+    by("close-dialog").click();
+    assert.equal(by("request-dialog").open,false);
+    by("tab-tracker").click();
+    const item=by("tracker-list").querySelector(".track");
+    change(w,item.querySelector("select"),"submitted");
+    change(w,item.querySelector("input"),"2000-01-01");
+    assert.equal(by("pending").textContent,"1");
+    assert.equal(by("due").textContent,"1");
+    const saved=w.localStorage.getItem("erase-web-tracker-v1");
+    assert.deepEqual(Object.keys(JSON.parse(saved).items[0]).sort(),["added","followUp","id","kind","state"]);
+    const second=await boot(saved);
+    assert.equal(second.w.document.getElementById("tracked").textContent,"1");
+    second.dom.window.close();
+    by("language").click();
+    assert.equal(w.document.documentElement.dir,"rtl");
+    assert.equal(w.document.documentElement.lang,"ar");
+    assert.match(by("tracker-title").textContent,/سجل المتابعة/);
+    by("clear").click();
+    assert.equal(JSON.parse(w.localStorage.getItem("erase-web-tracker-v1")).items.length,0);
+    assert.equal(errors.length,0);
+  }finally{dom.window.close();}
+});
+test("lookup-only state registry never becomes a request; DROP can be tracked",async()=>{
+  const {w,dom}=await boot();
+  const by=id=>w.document.getElementById(id);
+  try{
+    const card=(s)=>[...by("cards").querySelectorAll(".card")].find(el=>el.querySelector("h3").textContent.includes(s));
+    card("Data Broker Registry").querySelector(".actions button").click();
+    assert.ok(by("track-action").hidden);
+    assert.ok(by("draft-panel").hidden);
+    by("review-consent").click();
+    assert.ok(by("track-action").disabled);
+    by("close-dialog").click();
+    card("California DROP").querySelector(".actions button").click();
+    by("review-consent").click();
+    assert.ok(!by("track-action").hidden&&!by("track-action").disabled);
+  }finally{dom.window.close();}
+});

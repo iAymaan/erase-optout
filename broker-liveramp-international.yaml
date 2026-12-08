@@ -1,0 +1,25 @@
+{
+  "id": "liveramp-international",
+  "name": "LiveRamp · Outside the U.S.",
+  "category": "marketing",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://liveramp.com/privacy/my-privacy-choices",
+  "notes": {
+    "en": "LiveRamp directs people outside the United States to its main privacy page for opt-out instructions. Choices depend on location and service.",
+    "ar": "توجّه LiveRamp المقيمين خارج الولايات المتحدة لصفحة الخصوصية الرئيسية للاطلاع على خيارات وقف المعالجة. الخيارات تختلف حسب البلد والخدمة."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://liveramp.com/privacy/",
+      "method": "instructions",
+      "notes": {
+        "en": "Read the options for your location; this route does not establish a right to deletion.",
+        "ar": "راجع الخيارات الخاصة ببلدك؛ هذا الرابط لا يثبت حقًا في الحذف."
+      }
+    }
+  ]
+}

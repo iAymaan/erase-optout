@@ -1,0 +1,34 @@
+{
+  "id": "apollo",
+  "name": "Apollo.io",
+  "category": "marketing",
+  "regions": [
+    "US",
+    "CA-US",
+    "EU",
+    "UK",
+    "CH"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.apollo.io/company/privacy-center",
+  "notes": {
+    "en": "The removal route concerns business-contact profiles. Apollo may retain a minimum suppression record to prevent relisting.",
+    "ar": "مسار الإزالة يخص ملفات جهات الاتصال المهنية. قد تحتفظ Apollo بسجل إخفاء بالحد الأدنى لمنع إعادة الإدراج."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://www.apollo.io/privacy-policy/remove",
+      "method": "form",
+      "notes": {
+        "en": "Review the removal scope and eligibility on the form. It requests a business email address.",
+        "ar": "راجع نطاق الإزالة والأهلية في النموذج. النموذج يطلب بريدًا إلكترونيًا مهنيًا."
+      }
+    },
+    {
+      "kind": "sale-optout",
+      "url": "https://www.apollo.io/company/privacy-center",
+      "method": "portal"
+    }
+  ]
+}

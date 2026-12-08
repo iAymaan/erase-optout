@@ -1,0 +1,26 @@
+{
+  "id": "transunion",
+  "name": "TransUnion · Consumer Privacy",
+  "category": "risk",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.transunion.com/consumer-privacy",
+  "notes": {
+    "en": "TransUnion distinguishes requests about its consumer privacy data from credit-report services. Eligibility and exclusions apply.",
+    "ar": "تفصل TransUnion بين طلبات خصوصية بيانات المستهلك وخدمات التقرير الائتماني. تنطبق شروط الأهلية والاستثناءات."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://service.transunion.com/dss/ccpa_optout.page",
+      "method": "form"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://www.transunion.com/consumer-privacy",
+      "method": "instructions"
+    }
+  ]
+}

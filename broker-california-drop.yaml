@@ -1,0 +1,25 @@
+{
+  "id": "california-drop",
+  "name": "California DROP · CalPrivacy",
+  "category": "registry",
+  "regions": [
+    "CA-US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://privacy.ca.gov/drop/",
+  "notes": {
+    "en": "California residents only. The official state service can send one deletion request to active data brokers in DROP. The state verifies residency; this workbench cannot do that.",
+    "ar": "لسكان كاليفورنيا فقط: الخدمة الحكومية تتيح طلب حذف واحد للوسطاء النشطين ضمن DROP. الجهة الحكومية تتحقق من الإقامة؛ هذه الأداة لا تفعل ذلك."
+  },
+  "actions": [
+    {
+      "kind": "registry",
+      "url": "https://privacy.ca.gov/drop/",
+      "method": "portal",
+      "notes": {
+        "en": "Start from the state instructions and check progress in DROP. Submission does not mean providers have deleted your data.",
+        "ar": "ابدأ من تعليمات الجهة الحكومية، وتابع الحالة داخل DROP. الإرسال لا يعني أن الوسطاء حذفوا بياناتك."
+      }
+    }
+  ]
+}

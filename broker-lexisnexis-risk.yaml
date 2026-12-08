@@ -1,0 +1,26 @@
+{
+  "id": "lexisnexis-risk",
+  "name": "LexisNexis Risk Solutions",
+  "category": "risk",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://consumer.risk.lexisnexis.com/privacy",
+  "notes": {
+    "en": "Options are governed by applicable state privacy law and exceptions. This is not a credit freeze and does not remove the underlying public record.",
+    "ar": "الخيارات خاضعة لقانون الخصوصية في الولاية والاستثناءات. هذا ليس تجميدًا ائتمانيًا ولا يحذف السجل العام الأصلي."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://consumer.risk.lexisnexis.com/privacy",
+      "method": "instructions"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://consumer.risk.lexisnexis.com/privacy",
+      "method": "instructions"
+    }
+  ]
+}

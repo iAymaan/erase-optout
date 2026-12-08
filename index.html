@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find official data broker privacy portals, prepare opt-out requests, and keep a private record on your device.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Erase</title>
+<link rel="stylesheet" href="styles.css">
+<script src="core.js" defer></script>
+<script src="brokers.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to main content</a>
+<header class="top">
+  <div class="container top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true">▤</span><span data-t="name">Erase</span></div>
+    <button class="lang" id="language" type="button" lang="ar" dir="rtl">العربية</button>
+  </div>
+</header>
+<main id="main" class="container">
+  <section class="hero" aria-labelledby="headline">
+    <div class="eyebrow" data-t="tagline">LOCAL-FIRST · OPEN SOURCE</div>
+    <h1 id="headline" data-t="headline">Take your data off the list.</h1>
+    <p data-t="intro">Find a verified privacy portal, prepare your request, and keep track of what happened. You submit it directly to the broker.</p>
+    <ul class="benefits">
+      <li data-t="private">No account or personal details collected</li>
+      <li data-t="official">Verified links only</li>
+      <li data-t="manual">Nothing is sent automatically</li>
+    </ul>
+  </section>
+  <p class="demo-note" data-t="demo">Browser demo: no live request sending. Do not enter personal information or use real records to test it.</p>
+
+  <section class="dashboard" aria-label="Dashboard" id="dashboard">
+    <div class="stat"><strong id="tracked">0</strong><span data-t="tracked">Tracked actions</span></div>
+    <div class="stat"><strong id="pending">0</strong><span data-t="pending">Submitted / verifying</span></div>
+    <div class="stat"><strong id="due">0</strong><span data-t="due">Follow-ups due</span></div>
+  </section>
+
+  <nav class="tabs" aria-label="View" id="tabs">
+    <button type="button" aria-pressed="true" id="tab-catalog" data-t="catalog">Broker directory</button>
+    <button type="button" aria-pressed="false" id="tab-tracker" data-t="tracker">My tracker</button>
+  </nav>
+
+  <section id="catalog" aria-labelledby="catalog-title">
+    <h2 id="catalog-title" data-t="catalog">Broker directory</h2>
+    <p class="muted" data-t="catalogIntro">Choose your goal, then check the broker’s official instructions and eligibility rules before sharing anything.</p>
+    <div class="filters">
+      <label><span data-t="search">Search by name</span><input type="search" id="query" maxlength="100" autocomplete="off" data-ph="searchPlaceholder" placeholder="Broker name"></label>
+      <label><span data-t="region">Region</span><select id="region"></select></label>
+      <label><span data-t="category">Category</span><select id="category"></select></label>
+      <label><span data-t="goal">Goal</span><select id="goal"></select></label>
+    </div>
+    <p id="result-count" class="result-count muted" role="status"></p>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="tracker" aria-labelledby="tracker-title" hidden>
+    <h2 id="tracker-title" data-t="tracker">My tracker</h2>
+    <p class="muted" data-t="trackerIntro">Your labels and follow-up dates are saved in this browser only. A submission or reply is not proof that your information was deleted.</p>
+    <div class="toolbar">
+      <label><span data-t="filterStatus">Filter status</span><select id="status-filter"></select></label>
+      <button type="button" class="button" id="calendar" data-t="calendar">Export calendar</button>
+      <button type="button" class="button" id="export" data-t="export">Export tracker</button>
+      <button type="button" class="button" id="import" data-t="import">Import tracker</button>
+      <button type="button" class="button danger" id="clear" data-t="clear">Clear tracker</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+    <p id="storage-message" role="status" class="result-count muted"></p>
+    <div id="tracker-list" class="tracker-list"></div>
+  </section>
+
+  <aside class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" data-t="know">Know what you’re asking for</h2>
+    <dl>
+      <div><dt data-t="deletion">Data deletion</dt><dd data-t="deletionExplain">Asks a company to delete qualifying data it holds. Exceptions may apply.</dd></div>
+      <div><dt data-t="sale-optout">Sale / sharing opt-out</dt><dd data-t="saleExplain">Asks a company to stop selling or sharing qualifying data. It does not erase existing records.</dd></div>
+      <div><dt data-t="listing">Listing removal</dt><dd data-t="listingExplain">Can hide a public result. It does not necessarily delete source records or affect other sites.</dd></div>
+    </dl>
+  </aside>
+</main>
+<footer class="container"><p data-t="footer">Independent project. Not a broker, a filing service, or legal advice. Availability and requirements can change.</p></footer>
+
+<dialog id="request-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-head"><div><div class="eyebrow" data-t="review">REVIEW YOUR NEXT STEP</div><h2 id="dialog-title"></h2></div><button class="icon-button" type="button" id="close-dialog" data-a="close" aria-label="Close">×</button></div>
+    <p id="action-notes"></p>
+    <p class="muted" data-t="handoffCaution">Check whom the portal accepts and what it needs. Share only the minimum required information on the official site. Do not upload identity documents here.</p>
+    <div class="link-preview"><span data-t="destination">Official destination</span><bdi dir="ltr" id="destination"></bdi></div>
+    <label class="check"><input type="checkbox" id="review-consent"><span data-t="reviewConsent">I reviewed the recipient and goal. I will decide what to enter and submit on the official site.</span></label>
+    <div class="dialog-actions">
+      <a class="button primary" id="open-portal" target="_blank" rel="noopener noreferrer" data-t="openPortal" aria-disabled="true" tabindex="-1">Open official portal</a>
+      <button type="button" class="button" id="track-action" disabled data-t="addTracker">Add to tracker</button>
+    </div>
+    <p id="dialog-message" class="muted" role="status"></p>
+    <details id="draft-panel"><summary data-t="draft">Optional request draft</summary>
+      <p class="muted" data-t="draftIntro">A starting point only. Replace the brackets yourself and use the broker’s required form when applicable. This app never transmits the draft.</p>
+      <label><span data-t="draftLanguage">Draft language</span><select id="draft-language"><option value="en" lang="en">English</option><option value="ar" lang="ar">العربية</option></select></label>
+      <label><span class="visually-hidden" data-t="draft">Optional request draft</span><textarea rows="7" id="draft-text" readonly></textarea></label>
+      <button type="button" class="button" id="copy-draft" data-t="copy">Copy draft</button>
+    </details>
+  </div>
+</dialog>
+</body></html>

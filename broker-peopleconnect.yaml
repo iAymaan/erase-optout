@@ -1,0 +1,25 @@
+{
+  "id": "peopleconnect",
+  "name": "PeopleConnect · Suppression Center",
+  "category": "people-search",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://suppression.peopleconnect.us/",
+  "notes": {
+    "en": "Official listing suppression portal. Suppression is not the same as deleting a record, and it does not erase the original public records.",
+    "ar": "بوابة رسمية لإخفاء نتائج البحث عن الأشخاص. الإخفاء يختلف عن حذف البيانات ولا يمحو السجلات العامة الأصلية."
+  },
+  "actions": [
+    {
+      "kind": "listing",
+      "url": "https://suppression.peopleconnect.us/",
+      "method": "portal",
+      "notes": {
+        "en": "Check the portal for the sites and results it supports. Confirm the match yourself before taking action.",
+        "ar": "راجع المواقع والنتائج التي تغطيها البوابة، وتأكد بنفسك من تطابق النتيجة قبل أي إجراء."
+      }
+    }
+  ]
+}

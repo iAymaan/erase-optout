@@ -1,0 +1,26 @@
+{
+  "id": "liveramp",
+  "name": "LiveRamp",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://liveramp.com/privacy/my-privacy-choices",
+  "notes": {
+    "en": "The U.S. choices page distinguishes prospective opt-out from deletion. Deletion depends on eligibility; some requests require identity and residency verification.",
+    "ar": "تفرّق صفحة الخيارات الأمريكية بين وقف البيع مستقبلًا والحذف. الحذف مشروط بالأهلية، وقد تتطلب بعض الطلبات التحقق من الهوية والإقامة."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://liveramp.com/privacy/my-privacy-choices",
+      "method": "instructions"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://liveramp.com/privacy/my-privacy-choices",
+      "method": "instructions"
+    }
+  ]
+}

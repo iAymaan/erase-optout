@@ -1,0 +1,26 @@
+{
+  "id": "epsilon",
+  "name": "Epsilon",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://legal.epsilon.com/us/NA-products-privacy-policy",
+  "notes": {
+    "en": "Epsilon publishes separate options for deletion and sale/sharing opt-out for U.S. residents. Review the scope and any verification steps in its notice.",
+    "ar": "تنشر Epsilon خيارات منفصلة للحذف ووقف بيع البيانات أو مشاركتها للمقيمين في الولايات المتحدة. راجع النطاق وخطوات التحقق في إشعارها."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://legal.epsilon.com/dsr/",
+      "method": "portal"
+    },
+    {
+      "kind": "sale-optout",
+      "url": "https://legal.epsilon.com/dsr/",
+      "method": "portal"
+    }
+  ]
+}

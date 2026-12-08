@@ -1,0 +1,272 @@
+(function () {
+  "use strict";
+  const C = globalThis.PrivacyCore;
+  const L = {
+    en:{
+      skip:"Skip to main content", name:"Erase", tagline:"LOCAL-FIRST · OPEN SOURCE",
+      headline:"Take your data off the list.", intro:"Find an official privacy portal, prepare your request, and keep track of what happened. You submit it directly to the broker.",
+      private:"No account or personal details collected",official:"Verified links only",manual:"Nothing is sent automatically",
+      demo:"Browser demo: no live request sending. Do not enter personal information or use real records to test it.",tracked:"Tracked actions",pending:"Submitted / verifying",due:"Follow-ups due",catalog:"Broker directory",tracker:"My tracker",
+      catalogIntro:"Choose your goal, then check the broker’s official instructions and eligibility rules before sharing anything.",
+      search:"Search by name",searchPlaceholder:"Broker name",region:"Region",category:"Category",goal:"Goal",any:"All",filterStatus:"Filter status",
+      trackerIntro:"Your labels and follow-up dates are saved in this browser only. A submission or reply is not proof that your information was deleted.",
+      calendar:"Export calendar",export:"Export tracker",import:"Import tracker",clear:"Clear tracker",know:"Know what you’re asking for",
+      deletion:"Data deletion","sale-optout":"Sale / sharing opt-out",listing:"Listing removal",registry:"Centralized request portal",
+      deletionExplain:"Asks a company to delete qualifying data it holds. Exceptions may apply.",
+      saleExplain:"Asks a company to stop selling or sharing qualifying data. It does not erase existing records.",
+      listingExplain:"Can hide a public result. It does not necessarily delete source records or affect other sites.",
+      footer:"Independent project. Not a broker, a filing service, or legal advice. Availability and requirements can change.",
+      review:"REVIEW YOUR NEXT STEP",close:"Close",
+      handoffCaution:"Check whom the portal accepts and what it needs. Share only the minimum required information on the official site. Do not upload identity documents here.",
+      destination:"Official destination",reviewConsent:"I reviewed the recipient and goal. I will decide what to enter and submit on the official site.",
+      openPortal:"Open official portal",addTracker:"Add to tracker",draft:"Optional request draft",
+      draftIntro:"A starting point only. Replace the brackets yourself and use the broker’s required form when applicable. This app never transmits the draft.",
+      draftLanguage:"Draft language",copy:"Copy draft",copied:"Draft copied.",copyManual:"Select the text and copy it manually.",
+      source:"Official instructions",checked:"Link checked",nothing:"No directory entries match these filters.",missing:"The directory couldn’t be loaded. No unverified links are shown.",
+      items:"matching sources",planned:"Planned",submitted:"Submitted",verification:"Waiting for verification",response:"Reply received",closed:"Closed by me",
+      trackedMessage:"Added as planned. Opening a portal does not mean you submitted a request.",already:"Already in your tracker.",
+      trackNone:"No actions in this view. Pick an action in the directory and add it to your tracker.",action:"Status",follow:"Follow-up date",past:"Follow-up due",
+      remove:"Remove",confirmRemove:"Remove this action from your tracker?",confirmClear:"Clear all tracked actions from this browser?",
+      confirmImport:"Merge valid records from this file? Existing records will not be overwritten.",imported:"Imported",ignored:"skipped or already present",
+      importError:"This was not a valid tracker file for this directory.",storageError:"This browser blocked local storage. Changes stay in memory until you reload. Export to keep them.",
+      exportTip:"Calendar events do not include broker names. Your calendar provider may still receive the dates if it syncs.",
+      noCalendar:"No active follow-up dates to export.",knownRegion:"Region labels summarize whom the workflow is meant for, not your legal eligibility.",
+      "people-search":"People search",marketing:"Marketing / data",risk:"Risk / identity",other:"Other",form:"Official form",portal:"Official portal",instructions:"Official instructions",
+      US:"United States","CA-US":"California (US)",EU:"European Union",UK:"United Kingdom",GLOBAL:"Location varies",CA:"Canada",CH:"Switzerland",
+    },
+    ar:{
+      skip:"انتقل إلى المحتوى",name:"Erase | خصوصيتي",tagline:"محليّ أولًا · مفتوح المصدر",
+      headline:"خد خطوة لاستعادة خصوصيتك.",intro:"اعثر على بوابة الخصوصية الرسمية، جهّز طلبك وتابع نتيجته. أنت من يرسل الطلب مباشرةً إلى الجهة.",
+      private:"لا حساب ولا جمع لبياناتك الشخصية",official:"روابط متحقّق منها",manual:"لا إرسال تلقائي",
+      demo:"نسخة المتصفح للتجربة: لا ترسل أي طلب. لا تدخل معلومات شخصية أو تستخدم سجلات حقيقية للاختبار.",tracked:"إجراءات مسجّلة",pending:"أُرسل أو قيد التحقق",due:"متابعات مستحقة",catalog:"دليل الجهات",tracker:"سجل المتابعة",
+      catalogIntro:"اختر هدفك وراجع تعليمات الجهة الرسمية وشروط الأهلية قبل مشاركة أي بيانات.",
+      search:"ابحث بالاسم",searchPlaceholder:"اسم الجهة",region:"المنطقة",category:"الفئة",goal:"نوع الطلب",any:"الكل",filterStatus:"فرز حسب الحالة",
+      trackerIntro:"يُحفظ ما تسجّله من حالات ومواعيد في هذا المتصفح فقط. إرسال الطلب أو تلقّي الرد لا يثبت حذف بياناتك.",
+      calendar:"تصدير إلى التقويم",export:"تصدير السجل",import:"استيراد سجل",clear:"مسح السجل",know:"الفرق بين أنواع الطلبات",
+      deletion:"حذف البيانات","sale-optout":"إيقاف البيع أو المشاركة",listing:"إزالة إدراج عام",registry:"بوابة طلب موحّدة",
+      deletionExplain:"تطلب حذف البيانات التي تنطبق عليها الشروط. قد تُستثنى بعض البيانات.",
+      saleExplain:"تطلب وقف بيع بيانات معيّنة أو مشاركتها. لا يحذف هذا الطلب السجلات الموجودة.",
+      listingExplain:"قد يُخفي نتيجة عامة، لكنه لا يحذف بالضرورة السجلات الأصلية أو يغيّر ما في المواقع الأخرى.",
+      footer:"مشروع مستقل، وليس وسيط بيانات أو خدمة تقديم طلبات أو استشارة قانونية. قد تتغير الشروط ومدى إتاحة الخدمات.",
+      review:"راجع الخطوة التالية",close:"إغلاق",
+      handoffCaution:"راجع من يحق له استخدام البوابة والمعلومات المطلوبة. شارك الحد الأدنى اللازم على الموقع الرسمي فقط، ولا ترفع مستندات هوية هنا.",
+      destination:"الوجهة الرسمية",reviewConsent:"راجعت الجهة ونوع الطلب. سأختار بنفسي ما أدخله وأرسله على الموقع الرسمي.",
+      openPortal:"افتح البوابة الرسمية",addTracker:"أضف إلى السجل",draft:"مسودة طلب اختيارية",
+      draftIntro:"نقطة بداية فقط. استبدل ما بين الأقواس بنفسك، واستخدم نموذج الجهة إذا كان مطلوبًا. هذه الأداة لا ترسل المسودة.",
+      draftLanguage:"لغة المسودة",copy:"نسخ المسودة",copied:"تم نسخ المسودة.",copyManual:"حدّد النص وانسخه يدويًا.",
+      source:"التعليمات الرسمية",checked:"آخر تحقق من الرابط",nothing:"لا توجد نتائج مطابقة للفلاتر.",missing:"لم يُحمّل الدليل. لن نعرض روابط غير متحقّق منها.",
+      items:"جهة مطابقة",planned:"مخطَّط له",submitted:"أرسلته",verification:"بانتظار التحقق",response:"وصلني رد",closed:"أغلقته بنفسي",
+      trackedMessage:"أُضيف بصفته مخطّطًا له. فتح البوابة لا يعني إرسال الطلب.",already:"هذا الإجراء موجود في السجل.",
+      trackNone:"لا توجد إجراءات في هذا العرض. اختر إجراءً من الدليل وأضفه إلى سجلك.",action:"الحالة",follow:"موعد المتابعة",past:"متابعة مستحقة",
+      remove:"حذف",confirmRemove:"تحذف هذا الإجراء من السجل؟",confirmClear:"تمسح كل الإجراءات من سجل هذا المتصفح؟",
+      confirmImport:"تدمج السجلات الصالحة من هذا الملف؟ لن تُستبدل السجلات الموجودة.",imported:"تم استيراد",ignored:"تُخطّي أو موجود بالفعل",
+      importError:"هذا الملف ليس سجلًا صالحًا لهذا الدليل.",storageError:"المتصفح منع التخزين المحلي. التغييرات ستضيع عند إعادة التحميل؛ صدّر السجل للاحتفاظ بها.",
+      exportTip:"ملف التقويم لا يتضمن أسماء الوسطاء. قد تصل التواريخ لمزوّد التقويم إذا كنت تستخدم المزامنة.",
+      noCalendar:"لا توجد مواعيد متابعة مفتوحة للتصدير.",knownRegion:"المنطقة هنا تصف نطاق الخدمة، ولا تثبت أهليتك القانونية.",
+      "people-search":"البحث عن الأشخاص",marketing:"التسويق والبيانات",risk:"المخاطر والهوية",other:"أخرى",form:"نموذج رسمي",portal:"بوابة رسمية",instructions:"تعليمات رسمية",
+      US:"الولايات المتحدة","CA-US":"كاليفورنيا (الولايات المتحدة)",EU:"الاتحاد الأوروبي",UK:"المملكة المتحدة",GLOBAL:"بحسب الموقع",CA:"كندا",CH:"سويسرا",
+    }
+  };
+  const $ = id => document.getElementById(id);
+  const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  const fromStore = (k) => {try{return localStorage.getItem(k);}catch{return null;}};
+  let lang = fromStore("erase-language")==="ar" ? "ar" : "en";
+  const rows = C.catalog(globalThis.PRIVACY_BROKERS);
+  let items = [], storageFailed = false, view="catalog", current=null;
+  try {
+    const saved = fromStore(C.KEY);
+    if(saved) items=C.validateTracker(JSON.parse(saved),rows).items;
+    localStorage.length;
+  }catch{ storageFailed = true; }
+  const t = (id) => own(L[lang],id) ? L[lang][id] : id;
+  const copyOf = (notes) => notes[lang] || notes.en || notes.ar || "";
+  const displayDate = d => new Intl.DateTimeFormat(lang==="ar"?"ar":"en",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(d+"T00:00:00Z"));
+  const digits = n => new Intl.NumberFormat(lang).format(n);
+  const data = () => ({format:C.SCHEMA,items});
+  const persist = () => {
+    try{localStorage.setItem(C.KEY,JSON.stringify(data()));}catch{storageFailed=true;}
+    if(storageFailed)$("storage-message").textContent=t("storageError");
+  };
+  const el = (tag,txt="",cl="") => {
+    const e=document.createElement(tag);
+    e.textContent=txt;
+    if(cl)e.className=cl;
+    return e;
+  };
+  const button = (txt,action,cl="button") => {const b=el("button",txt,cl);b.type="button";b.addEventListener("click",action);return b;};
+  const link = (txt,url,cl="source") => {const a=el("a",txt,cl);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
+  function options(select,list,all,currentValue=select.value){
+    select.replaceChildren();
+    if(all){const o=el("option",t("any"));o.value="";select.append(o);}
+    for(const v of list){const o=el("option",t(v));o.value=v;select.append(o);}
+    if([...select.options].some(o=>o.value===currentValue))select.value=currentValue;
+  }
+  function translate(){
+    document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+    document.title=t("name");
+    document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));
+    document.querySelectorAll("[data-a]").forEach(n=>n.setAttribute("aria-label",t(n.dataset.a)));
+    document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=t(n.dataset.ph));
+    $("language").textContent=lang==="ar"?"English":"العربية";
+    $("language").lang=lang==="ar"?"en":"ar";$("language").dir=lang==="ar"?"ltr":"rtl";
+    $("region").title=t("knownRegion");
+    options($("region"),[...new Set(rows.flatMap(r=>r.regions))].sort(),true);
+    options($("category"),[...new Set(rows.map(r=>r.category))].sort(),true);
+    options($("goal"),C.KINDS,true);
+    options($("status-filter"),C.STATES,true);
+    render();
+  }
+  function displayView(next){
+    view=next;
+    for(const id of ["catalog","tracker"]){
+      $(id).hidden=view!==id;
+      $("tab-"+id).setAttribute("aria-pressed",String(view===id));
+    }
+    render();
+  }
+  function dashboard(){
+    $("tracked").textContent=digits(items.length);
+    $("pending").textContent=digits(items.filter(x=>x.state==="submitted"||x.state==="verification").length);
+    $("due").textContent=digits(items.filter(x=>C.due(x)).length);
+  }
+  function renderCatalog(){
+    const kind=$("goal").value;
+    const filtered=C.filter(rows,$("query").value,$("region").value,$("category").value,kind);
+    $("result-count").textContent=digits(filtered.length)+" "+t("items");
+    const cards=$("cards");cards.replaceChildren();
+    if(!filtered.length){cards.append(el("p",t(rows.length?"nothing":"missing"),"empty"));return;}
+    for(const row of filtered){
+      const card=el("article","","card"), chips=el("div","","chips"), title=el("h3",row.name);
+      title.dir="auto";
+      for(const badge of [row.category,...row.regions])chips.append(el("span",t(badge),"chip"));
+      const info=el("p",copyOf(row.notes));info.dir="auto";info.hidden=!info.textContent;
+      const verified=el("div","","muted");
+      const right=el("small",t("checked")+": "+displayDate(row.verified));
+      verified.append(link(t("source"),row.source)," · ",right);
+      const actions=el("div","","actions");
+      for(const a of row.actions.filter(x=>!kind||x.kind===kind))
+        actions.append(button(t(a.kind),()=>openRequest(row,a)));
+      card.append(title,chips,info,verified,actions);
+      cards.append(card);
+    }
+  }
+  function renderTracker(){
+    const list=$("tracker-list");list.replaceChildren();
+    const visible=items.filter(x=>!$("status-filter").value||x.state===$("status-filter").value);
+    if(storageFailed)$("storage-message").textContent=t("storageError");
+    if(!visible.length){list.append(el("p",t("trackNone"),"empty"));return;}
+    for(const item of visible){
+      const row=rows.find(r=>r.id===item.id), a=C.find(rows,item.id,item.kind);
+      if(!row||!a)continue;
+      const card=el("article","","track"), h=el("h3",row.name);h.dir="auto";
+      const fields=el("div","","track-fields");
+      const actionLabel=el("label",t("action")), action=el("select");
+      options(action,C.STATES,false,item.state);
+      const dueLabel=el("label",t("follow")), dateInput=el("input");
+      dateInput.type="date";dateInput.value=item.followUp;dateInput.min="1900-01-01";dateInput.max="9999-12-31";
+      const badge=el("span",t("past"),"chip due");badge.hidden=!C.due(item);
+      action.addEventListener("change",()=>{
+        item.state=action.value;persist();dashboard();badge.hidden=!C.due(item);
+        if($("status-filter").value)renderTracker();
+      });
+      dateInput.addEventListener("change",()=>{
+        if(dateInput.value!==""&&!C.date(dateInput.value)){dateInput.value=item.followUp;return;}
+        item.followUp=dateInput.value;persist();dashboard();badge.hidden=!C.due(item);
+      });
+      const controls=el("div","","actions");
+      controls.append(button(t("review"),()=>openRequest(row,a)),button(t("remove"),()=>{
+        if(!confirm(t("confirmRemove")))return;
+        items=items.filter(x=>C.key(x.id,x.kind)!==C.key(item.id,item.kind));persist();render();
+      },"button danger"));
+      actionLabel.append(action);dueLabel.append(dateInput);fields.append(actionLabel,dueLabel);
+      card.append(h,el("p",t(item.kind),"muted"),fields,badge,controls);
+      list.append(card);
+    }
+  }
+  function render(){dashboard();if(view==="catalog")renderCatalog();else renderTracker();}
+  function syncReview(){
+    const allowed=$("review-consent").checked;
+    const portal=$("open-portal");
+    if(allowed&&current)portal.href=current.action.url;else portal.removeAttribute("href");
+    portal.setAttribute("aria-disabled",String(!allowed));portal.tabIndex=allowed?0:-1;
+    const exists=current&&items.some(x=>C.key(x.id,x.kind)===C.key(current.row.id,current.action.kind));
+    $("track-action").hidden=current?.action.kind==="registry"&&current?.action.method==="instructions";
+    $("track-action").disabled=!allowed||exists||$("track-action").hidden;
+    $("dialog-message").textContent=exists?t("already"):"";
+  }
+  function renderDraft(){
+    if(!current)return;
+    const l=$("draft-language").value;
+    $("draft-text").value=C.draft(current.row.name,current.action.kind,l);
+    $("draft-text").dir=l==="ar"?"rtl":"ltr";
+  }
+  function openRequest(row,action){
+    current={row,action};
+    $("dialog-title").textContent=row.name+" · "+t(action.kind);
+    $("action-notes").textContent=[t(action.method),copyOf(action.notes)].filter(Boolean).join(" · ");
+    $("action-notes").dir="auto";
+    $("destination").textContent=action.url;
+    $("review-consent").checked=false;
+    $("draft-panel").hidden=action.kind==="registry";
+    $("draft-panel").open=false;
+    $("draft-language").value=lang;
+    syncReview();renderDraft();
+    $("request-dialog").showModal();
+  }
+  function download(value,mime,name){
+    const href=URL.createObjectURL(new Blob([value],{type:mime}));
+    const a=el("a");a.href=href;a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(href),1500);
+  }
+  $("language").addEventListener("click",()=>{
+    lang=lang==="ar"?"en":"ar";
+    try{localStorage.setItem("erase-language",lang);}catch{}
+    translate();
+  });
+  $("tab-catalog").addEventListener("click",()=>displayView("catalog"));
+  $("tab-tracker").addEventListener("click",()=>displayView("tracker"));
+  $("query").addEventListener("input",renderCatalog);
+  for(const id of ["region","category","goal"])$(id).addEventListener("change",renderCatalog);
+  $("status-filter").addEventListener("change",renderTracker);
+  $("review-consent").addEventListener("change",syncReview);
+  $("open-portal").addEventListener("click",e=>{if(!$("review-consent").checked)e.preventDefault();});
+  $("close-dialog").addEventListener("click",()=>$("request-dialog").close());
+  $("track-action").addEventListener("click",()=>{
+    if(!current||!$("review-consent").checked||$("track-action").disabled)return;
+    items.push({id:current.row.id,kind:current.action.kind,state:"planned",added:C.today(),followUp:""});
+    persist();syncReview();render();
+    $("dialog-message").textContent=t("trackedMessage");
+  });
+  $("draft-language").addEventListener("change",renderDraft);
+  $("copy-draft").addEventListener("click",async()=>{
+    const n=$("draft-text");
+    try{await navigator.clipboard.writeText(n.value);$("dialog-message").textContent=t("copied");}
+    catch{n.focus();n.select();$("dialog-message").textContent=t("copyManual");}
+  });
+  $("calendar").addEventListener("click",()=>{
+    if(!items.some(x=>x.followUp&&x.state!=="closed")){$("storage-message").textContent=t("noCalendar");return;}
+    download(C.toICS(items,lang),"text/calendar;charset=utf-8","privacy-followups.ics");
+    $("storage-message").textContent=t("exportTip");
+  });
+  $("export").addEventListener("click",()=>download(JSON.stringify(data(),null,2),"application/json","privacy-tracker.json"));
+  $("import").addEventListener("click",()=>$("import-file").click());
+  $("import-file").addEventListener("change",async()=>{
+    const file=$("import-file").files[0];$("import-file").value="";
+    if(!file)return;
+    try{
+      if(file.size>200000)throw new Error("File too large");
+      const {items: imported,skipped}=C.validateTracker(JSON.parse(await file.text()),rows);
+      if(!confirm(t("confirmImport")))return;
+      const seen=new Set(items.map(x=>C.key(x.id,x.kind)));
+      const fresh=imported.filter(x=>!seen.has(C.key(x.id,x.kind)));
+      items.push(...fresh);persist();render();
+      $("storage-message").textContent=t("imported")+" "+digits(fresh.length)+" · "+digits(skipped+imported.length-fresh.length)+" "+t("ignored")+(storageFailed?" "+t("storageError"):"");
+    }catch{$("storage-message").textContent=t("importError");}
+  });
+  $("clear").addEventListener("click",()=>{
+    if(!items.length||!confirm(t("confirmClear")))return;
+    items=[];persist();render();
+  });
+  translate();
+})();
