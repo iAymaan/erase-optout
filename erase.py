@@ -9,13 +9,17 @@ import re
 import sqlite3
 import sys
 import sysconfig
-from datetime import date
+from datetime import date, timedelta
 from contextlib import closing
 from urllib.parse import urlsplit
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parent
 if not (ROOT / "index.html").is_file():
     ROOT = Path(sysconfig.get_path("data")) / "share" / "erase"
+RECHECK_DAYS = 90
 KINDS = {"registry", "listing", "deletion", "sale-optout"}
 STATES = ("planned", "submitted-by-user", "verification-needed", "provider-reported-complete", "user-rechecked", "declined", "response-recorded", "closed")
 WEB_TO_DB = {"planned":"planned","submitted":"submitted-by-user","verification":"verification-needed","response":"response-recorded","closed":"closed"}
@@ -95,12 +99,63 @@ def list_rows(db):
 def update(db, ident, state, followup, clear):
     if followup:
         followup=date.fromisoformat(followup).isoformat()
+    if state=="submitted-by-user" and not followup and not clear:
+        row=db.execute("SELECT followup FROM requests WHERE id=?",(ident,)).fetchone()
+        if row and not row["followup"]:
+            followup=(date.today()+timedelta(days=RECHECK_DAYS)).isoformat()
     with db:
         result=db.execute("""UPDATE requests SET state=?, updated=?,
             followup=CASE WHEN ? THEN NULL ELSE COALESCE(?,followup) END WHERE id=?""",
             (state,date.today().isoformat(),clear,followup,ident))
         if not result.rowcount:
             raise ValueError("Request ID not found")
+
+
+def due_rows(db, as_of):
+    """Only dates the user chose, or a reminder from a manually recorded submission."""
+    active={"planned", "submitted-by-user", "verification-needed", "response-recorded", "provider-reported-complete", "user-rechecked"}
+    return [r for r in list_rows(db) if r["state"] in active and
+            r["followup"] and date.fromisoformat(r["followup"]) <= as_of]
+
+
+class NoRedirect(HTTPRedirectHandler):
+    """Do not follow a redirect to another privacy endpoint automatically."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def probe_link(url, timeout=6, opener=None):
+    """Check a registry URL without user data, paths derived from profiles, or submissions."""
+    req=Request(https(url),method="HEAD",headers={"User-Agent":"Erase-link-check/0.2"})
+    opener=opener or build_opener(NoRedirect)
+    try:
+        with opener.open(req,timeout=timeout) as response:
+            code=response.status
+    except HTTPError as e:
+        code=e.code
+        e.close()
+    except (OSError,URLError,ValueError):
+        return ("unreachable",None)
+    if 200<=code<300:
+        return ("reachable",code)
+    if code in (404,410):
+        return ("missing",code)
+    if 300<=code<400:
+        return ("redirect-review",code)
+    return ("manual-review",code)
+
+
+def check_registry_links(entries, broker_id=None):
+    if broker_id and broker_id not in entries:
+        raise ValueError("Broker ID not found")
+    selected=[b for b in entries.values() if not broker_id or broker_id==b["id"]]
+    urls=list(dict.fromkeys(url for b in selected for url in (b["source"],*(a["url"] for a in b["actions"]))))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        outcomes=list(pool.map(probe_link,urls))
+    for url,(state,code) in zip(urls,outcomes):
+        print(f"{state} | {'HTTP '+str(code) if code else 'no HTTP response'} | {url}")
+    print("Reachable means only the URL responded; it does not verify the form or a removal.")
+    return int(any(state=="missing" for state,code in outcomes))
 
 
 def report(db, entries, path):
@@ -225,6 +280,10 @@ def main(argv=None):
         p=sub.add_parser(name,help=label);p.add_argument("file")
 
     sub.add_parser("verify-registry",help="Validate local registry structure without contacting brokers")
+    p=sub.add_parser("check-links",help="Explicitly probe public official URLs; sends no personal information")
+    p.add_argument("--broker")
+    p=sub.add_parser("recheck",help="List follow-ups due; never resubmits requests")
+    p.add_argument("--on",help="Show follow-ups due through this ISO date; default today")
     p=sub.add_parser("update",help="Record a status that you observed yourself")
     p.add_argument("id",type=int);p.add_argument("state",choices=STATES)
     dates=p.add_mutually_exclusive_group()
@@ -246,6 +305,7 @@ def main(argv=None):
                 print("Use only if the applicable law covers your request. This template is not legal advice.",file=sys.stderr)
             print(draft(b["name"],args.kind,args.jurisdiction))
             return 0
+        if args.command=="check-links": return check_registry_links(entries,args.broker)
         if args.command=="verify-registry":
             print(f"{len(entries)} entries validated locally; links were not contacted.");return 0
         if args.command in ("list","run"):
@@ -269,6 +329,11 @@ def main(argv=None):
                 for row in list_rows(db):
                     print(f'{row["id"]} | {row["broker"]} | {row["action"]} | {row["state"]} | follow-up: {row["followup"] or "—"}')
             elif args.command=="update": update(db,args.id,args.state,args.followup,args.clear_followup)
+            elif args.command=="recheck":
+                rows=due_rows(db,date.fromisoformat(args.on) if args.on else date.today())
+                for row in rows: print(f'{row["id"]} | {row["broker"]} | {row["action"]} | due: {row["followup"]}')
+                if not rows: print("No follow-ups due.")
+                else: print("Review each current official portal; nothing was sent.")
             elif args.command=="report": report(db,entries,args.output);print(args.output)
             elif args.command=="export": browser_export(db,args.file);print(args.file)
             elif args.command=="import": print(f"Imported {browser_import(db,args.file,entries)} new entries; existing entries unchanged.")

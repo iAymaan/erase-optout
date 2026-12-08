@@ -1,5 +1,7 @@
 # Erase
 
+[Try the Erase web demo](https://iaymaan.github.io/erase-optout/)
+
 Erase is an open-source, local-first workbench for **finding verified data-broker privacy routes, reviewing one request at a time, and tracking each action yourself**. It does not make requests on your behalf. A broker receipt or response is not proof that your data has been removed.
 
 ## First-release boundaries
@@ -7,6 +9,12 @@ Erase is an open-source, local-first workbench for **finding verified data-broke
 This release offers a **review-first** workflow, not mass sending. It curates verified official routes and keeps labels and follow-up dates locally. It does not search broker records for a person, handle verification, claim deletions, or promise full coverage in any region. The GitHub Pages demo does not send requests. Test with invented examples only, never personal records.
 
 The Python CLI and its local SQLite database are separate from the static tracker. Run `python -m erase serve` from the checkout to use the local server. For CLI options, run `python -m erase --help`. Browser storage does not synchronize into SQLite automatically; exchange it explicitly with `python -m erase import tracker.json` or `python -m erase export tracker.json`.
+
+## What's new in v0.2
+
+- `python -m erase check-links --broker epsilon` explicitly checks public HTTP status without sharing personal information or following redirects. A redirect, block, or timeout is **not** verification; review those manually. No scheduled traffic is sent by this release.
+- When you record a request as `submitted-by-user`, Erase suggests a follow-up by adding a date 90 days out if you did not already choose one. `python -m erase recheck` lists dates that are due. You can override or clear a date; Erase does not resend anything.
+- The unverified routes and generic form autofill from the separate prototype are intentionally not shipped. Only documented sources are included in the active catalog.
 
 ## CLI quick start
 
