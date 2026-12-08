@@ -1,0 +1,29 @@
+{
+  "id": "company-x",
+  "name": "X · Twitter",
+  "aliases": [
+    "x",
+    "تويتر",
+    "اكس",
+    "ايلون ماسك",
+    "elon musk",
+    "twitter"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://help.x.com/en/managing-your-account/accessing-your-x-data",
+  "notes": {
+    "en": "X documents viewing and downloading account data. Check Privacy and safety for sharing controls.",
+    "ar": "تشرح X الاطلاع على بيانات الحساب وتنزيلها. راجع الخصوصية والأمان لإعدادات المشاركة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://help.x.com/en/managing-your-account/accessing-your-x-data",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "company-spotify",
+  "name": "Spotify",
+  "aliases": [
+    "سبوتيفاي",
+    "سبوتيفاى",
+    "spotify"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.spotify.com/us/safetyandprivacy/personal-data-collected",
+  "notes": {
+    "en": "Spotify explains what personal data it collects and where to find the account data controls.",
+    "ar": "تشرح Spotify البيانات الشخصية التي تجمعها وتدلّك على إعدادات بيانات الحساب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.spotify.com/us/safetyandprivacy/personal-data-collected",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "caller-callapp",
+  "name": "CallApp",
+  "aliases": [
+    "كول اب",
+    "كول آب",
+    "كولاب",
+    "call app",
+    "callapp"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://callapp.com/how-to/unlist-phone-number",
+  "notes": {
+    "en": "CallApp’s official number-unlisting page. Read its instructions for what the action removes.",
+    "ar": "صفحة CallApp الرسمية لإخفاء الرقم من الدليل. راجع القواعد الخاصة بما سيُزال."
+  },
+  "actions": [
+    {
+      "kind": "listing",
+      "url": "https://callapp.com/how-to/unlist-phone-number",
+      "method": "form"
+    }
+  ]
+}

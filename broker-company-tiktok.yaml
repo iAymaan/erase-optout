@@ -1,0 +1,26 @@
+{
+  "id": "company-tiktok",
+  "name": "TikTok",
+  "aliases": [
+    "تيك توك",
+    "تيكتوك",
+    "tiktok"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data",
+  "notes": {
+    "en": "TikTok documents how to request a copy in the app. An export is not a deletion request.",
+    "ar": "تشرح TikTok طلب نسخة من البيانات من التطبيق. التصدير ليس طلب حذف."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "company-whatsapp",
+  "name": "WhatsApp",
+  "aliases": [
+    "واتساب",
+    "واتس اب",
+    "واتس",
+    "whatsapp",
+    "meta",
+    "ميتا"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://faq.whatsapp.com/526463418847093/",
+  "notes": {
+    "en": "Find instructions to request an account-information report in the app. That report does not include message contents.",
+    "ar": "تشرح الصفحة طلب تقرير معلومات الحساب من التطبيق. التقرير لا يتضمن محتوى الرسائل."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://faq.whatsapp.com/526463418847093/",
+      "method": "instructions"
+    }
+  ]
+}

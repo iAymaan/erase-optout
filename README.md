@@ -10,6 +10,14 @@ This release offers a **review-first** workflow, not mass sending. It curates ve
 
 The Python CLI and its local SQLite database are separate from the static tracker. Run `python -m erase serve` from the checkout to use the local server. For CLI options, run `python -m erase --help`. Browser storage does not synchronize into SQLite automatically; exchange it explicitly with `python -m erase import tracker.json` or `python -m erase export tracker.json`.
 
+## Tracking privacy check
+
+The browser page reads the GPC signal locally and links to official browser settings. This signal is not blocking software; Erase neither enables it nor blocks trackers across sites.
+
+## Tech-company and caller ID privacy directory
+
+Tech platforms and their services appear in a separate section. Caller ID services have their own section: public-number unlisting, account closure guidance, and personal-data deletion are different actions. Erase never asks for your phone number. These are verified company privacy resources, not data-broker labels. Search matches names in English and common Arabic aliases. The site does not search the open web or the companies’ records. Account exports, training opt-outs and account deletion are not interchangeable.
+
 ## What's new in v0.2
 
 - `python -m erase check-links --broker epsilon` explicitly checks public HTTP status without sharing personal information or following redirects. A redirect, block, or timeout is **not** verification; review those manually. No scheduled traffic is sent by this release.

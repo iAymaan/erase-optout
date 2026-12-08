@@ -4,7 +4,7 @@ global.window={};require('./brokers.js');
 const entries=window.PRIVACY_BROKERS;
 assert.ok(Array.isArray(entries)&&entries.length>=8);
 const ids=new Set();
-const kinds=new Set(['registry','listing','deletion','sale-optout']);
+const kinds=new Set(['registry','listing','deletion','sale-optout','privacy-guide']);
 const methods=new Set(['form','portal','instructions']);
 function checkedUrl(value){const u=new URL(value);assert.equal(u.protocol,'https:');assert.ok(!u.username&&!u.password&&!u.hash&&u.hostname.includes('.'));}
 for(const e of entries){

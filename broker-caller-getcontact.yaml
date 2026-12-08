@@ -1,0 +1,32 @@
+{
+  "id": "caller-getcontact",
+  "name": "Getcontact",
+  "aliases": [
+    "جيت كونتاكت",
+    "جيت كونتكت",
+    "جيتكونتكت",
+    "getcontact"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://getcontact.com/en/privacy-overview",
+  "notes": {
+    "en": "Visibility controls are distinct from deleting profile data and the account. Availability varies by country.",
+    "ar": "إخفاء الظهور من إعدادات الرؤية يختلف عن حذف بيانات الملف والحساب. الإتاحة تختلف حسب البلد."
+  },
+  "actions": [
+    {
+      "kind": "listing",
+      "url": "https://support.getcontact.com/hc/en-us/articles/40414557497362-Can-I-unlist-my-number-from-the-Getcontact-directory",
+      "method": "instructions"
+    },
+    {
+      "kind": "privacy-guide",
+      "url": "https://support.getcontact.com/hc/en-us/articles/40414613069458-Can-I-delete-my-data-permanently-from-Getcontact",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "company-linkedin",
+  "name": "LinkedIn",
+  "aliases": [
+    "لينكد ان",
+    "لينكدإن",
+    "لينكدين",
+    "linkedin",
+    "microsoft",
+    "مايكروسوفت"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.linkedin.com/help/linkedin/answer/a1339364/downloading-your-account-data?lang=en",
+  "notes": {
+    "en": "LinkedIn shows how to get a copy of your account data.",
+    "ar": "تشرح LinkedIn كيفية تنزيل نسخة من بيانات حسابك."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1339364/downloading-your-account-data?lang=en",
+      "method": "instructions"
+    }
+  ]
+}

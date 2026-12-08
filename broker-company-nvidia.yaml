@@ -1,0 +1,27 @@
+{
+  "id": "company-nvidia",
+  "name": "NVIDIA",
+  "aliases": [
+    "انفيديا",
+    "إنفيديا",
+    "ان فيديا",
+    "nvidia"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.nvidia.com/en-eu/about-nvidia/privacy-center/",
+  "notes": {
+    "en": "NVIDIA’s privacy center links to available controls and information.",
+    "ar": "يوفر مركز خصوصية NVIDIA روابط لأدوات التحكم والمعلومات المتاحة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.nvidia.com/en-eu/about-nvidia/privacy-center/",
+      "method": "instructions"
+    }
+  ]
+}

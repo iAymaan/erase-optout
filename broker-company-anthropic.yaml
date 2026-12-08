@@ -1,0 +1,29 @@
+{
+  "id": "company-anthropic",
+  "name": "Anthropic · Claude",
+  "aliases": [
+    "كلود",
+    "كلود اي اي",
+    "انثروبيك",
+    "أنثروبيك",
+    "anthropic",
+    "claude"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://privacy.claude.com/en/",
+  "notes": {
+    "en": "Find Anthropic’s official privacy guidance for Claude. Personal plans and organization accounts can have different controls.",
+    "ar": "اطّلع على إرشادات الخصوصية الرسمية لـClaude. قد تختلف الضوابط بين الحساب الشخصي وحساب المؤسسة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://privacy.claude.com/en/",
+      "method": "instructions"
+    }
+  ]
+}

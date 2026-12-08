@@ -1,0 +1,27 @@
+{
+  "id": "caller-syncme",
+  "name": "Sync.ME",
+  "aliases": [
+    "سينك مي",
+    "سينكمي",
+    "syncme",
+    "sync.me"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://sync.me/unsubscribe/",
+  "notes": {
+    "en": "Use the official listing opt-out page. This does not establish deletion of an account or removal from other services.",
+    "ar": "استخدم صفحة إلغاء الإدراج الرسمية. لا تفترض أن ذلك يحذف الحساب أو يمنع ظهور الرقم في خدمات أخرى."
+  },
+  "actions": [
+    {
+      "kind": "listing",
+      "url": "https://sync.me/unsubscribe/",
+      "method": "form"
+    }
+  ]
+}

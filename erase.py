@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 if not (ROOT / "index.html").is_file():
     ROOT = Path(sysconfig.get_path("data")) / "share" / "erase"
 RECHECK_DAYS = 90
-KINDS = {"registry", "listing", "deletion", "sale-optout"}
+KINDS = {"registry", "listing", "deletion", "sale-optout", "privacy-guide"}
 STATES = ("planned", "submitted-by-user", "verification-needed", "provider-reported-complete", "user-rechecked", "declined", "response-recorded", "closed")
 WEB_TO_DB = {"planned":"planned","submitted":"submitted-by-user","verification":"verification-needed","response":"response-recorded","closed":"closed"}
 DB_TO_WEB = {v:k for k,v in WEB_TO_DB.items()}
@@ -221,7 +221,7 @@ def browser_import(db, path, entries):
         if not isinstance(x,dict):
             raise ValueError("Invalid item")
         ident,kind,state=x.get("id"),x.get("kind"),x.get("state")
-        if not all(isinstance(v,str) for v in (ident,kind,state)) or ident=="california-data-broker-registry" or ident not in entries or state not in WEB_TO_DB or kind not in {a["kind"] for a in entries[ident]["actions"]}:
+        if not all(isinstance(v,str) for v in (ident,kind,state)) or ident=="california-data-broker-registry" or kind=="privacy-guide" or ident not in entries or state not in WEB_TO_DB or kind not in {a["kind"] for a in entries[ident]["actions"]}:
             raise ValueError("Unsupported broker, action or state in backup")
         added=date.fromisoformat(x["added"]).isoformat()
         followup=date.fromisoformat(x["followUp"]).isoformat() if x.get("followUp") else None
@@ -319,7 +319,7 @@ def main(argv=None):
             if not selected: print("No matching official routes.")
             if args.command=="run" and args.save and selected:
                 with closing(connect(args.db)) as db:
-                    n=sum(plan(db,b["id"],a["kind"]) for b,a in selected if b["id"]!="california-data-broker-registry")
+                    n=sum(plan(db,b["id"],a["kind"]) for b,a in selected if b["id"]!="california-data-broker-registry" and a["kind"]!="privacy-guide")
                 print(f"Saved {n} new planned entries; nothing sent.")
             elif args.command=="run":
                 print("Review official routes; use --save to save the selected plan locally. Nothing sent.")

@@ -1,0 +1,28 @@
+{
+  "id": "company-adobe",
+  "name": "Adobe",
+  "aliases": [
+    "أدوبي",
+    "ادوبي",
+    "فوتوشوب",
+    "adobe",
+    "photoshop"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.adobe.com/privacy/location-specific-notice.html",
+  "notes": {
+    "en": "Read Adobe’s location-specific privacy notice for the applicable data-request route.",
+    "ar": "راجع إشعار Adobe الخاص بمنطقتك للعثور على مسار طلب البيانات المنطبق."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.adobe.com/privacy/location-specific-notice.html",
+      "method": "instructions"
+    }
+  ]
+}

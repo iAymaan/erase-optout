@@ -1,0 +1,26 @@
+{
+  "id": "company-discord",
+  "name": "Discord",
+  "aliases": [
+    "ديسكورد",
+    "دسكورد",
+    "discord"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.discord.com/hc/en-us/articles/360004957991-Your-Discord-Data-Package",
+  "notes": {
+    "en": "Discord explains what its data package includes and how to request it in the app.",
+    "ar": "تشرح Discord محتويات حزمة البيانات وكيفية طلبها من التطبيق."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://support.discord.com/hc/en-us/articles/360004957991-Your-Discord-Data-Package",
+      "method": "instructions"
+    }
+  ]
+}

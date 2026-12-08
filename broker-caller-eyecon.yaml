@@ -1,0 +1,27 @@
+{
+  "id": "caller-eyecon",
+  "name": "Eyecon",
+  "aliases": [
+    "ايكون",
+    "آيكون",
+    "اي كون",
+    "eyecon"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.eyecon-app.com/privacy-policy/",
+  "notes": {
+    "en": "Eyecon’s help page explains deleting the account inside the app; it is not a stand-alone unlisting form.",
+    "ar": "دليل Eyecon يشرح حذف الحساب من التطبيق؛ لا يعرض زرًا لإخفاء إدراج فقط."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.eyecon-app.com/ufaq/how-can-i-delete-my-account/",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "caller-hiya",
+  "name": "Hiya",
+  "aliases": [
+    "هيا",
+    "هايا",
+    "hiya",
+    "samsung smart call",
+    "مستر نمبر",
+    "mr number"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.hiya.com/hc/en-us/articles/360001093027-Manage-My-Data",
+  "notes": {
+    "en": "Choose Change or Remove Caller ID on the Manage My Data page. Comments and other data have separate routes.",
+    "ar": "اختَر تغيير أو إزالة هوية المتصل في صفحة إدارة البيانات. إزالة التعليقات أو غيرها من البيانات مسار منفصل."
+  },
+  "actions": [
+    {
+      "kind": "listing",
+      "url": "https://support.hiya.com/hc/en-us/articles/360001093027-Manage-My-Data",
+      "method": "instructions"
+    }
+  ]
+}

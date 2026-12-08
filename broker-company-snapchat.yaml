@@ -1,0 +1,28 @@
+{
+  "id": "company-snapchat",
+  "name": "Snapchat · Snap",
+  "aliases": [
+    "سناب شات",
+    "سناب",
+    "سنابتشات",
+    "snapchat",
+    "snap"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://help.snapchat.com/hc/en-us/articles/7012305371156-How-do-I-download-my-data-from-Snapchat",
+  "notes": {
+    "en": "Snap’s support guide explains downloading My Data and which information may be included.",
+    "ar": "يشرح دليل Snap تنزيل «بياناتي» وما قد يتضمنه الملف."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://help.snapchat.com/hc/en-us/articles/7012305371156-How-do-I-download-my-data-from-Snapchat",
+      "method": "instructions"
+    }
+  ]
+}

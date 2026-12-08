@@ -1,0 +1,30 @@
+{
+  "id": "company-grok",
+  "name": "Grok · xAI",
+  "aliases": [
+    "grok",
+    "xai",
+    "جروك",
+    "غروك",
+    "اكس اي اي",
+    "ايلون ماسك",
+    "elon musk"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://help.x.com/en/using-x/about-grok",
+  "notes": {
+    "en": "Read the provider privacy notice for the standalone Grok service. Grok inside X has a separate X Help workflow.",
+    "ar": "راجع إشعار الخصوصية لخدمة Grok المستقلة. استخدام Grok داخل X له إعدادات وتعليمات أخرى في مركز مساعدة X."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://x.ai/legal/privacy-policy",
+      "method": "instructions"
+    }
+  ]
+}

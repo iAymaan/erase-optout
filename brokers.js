@@ -86,6 +86,990 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "caller-callapp",
+    "name": "CallApp",
+    "aliases": [
+      "كول اب",
+      "كول آب",
+      "كولاب",
+      "call app",
+      "callapp"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://callapp.com/how-to/unlist-phone-number",
+    "notes": {
+      "en": "CallApp’s official number-unlisting page. Read its instructions for what the action removes.",
+      "ar": "صفحة CallApp الرسمية لإخفاء الرقم من الدليل. راجع القواعد الخاصة بما سيُزال."
+    },
+    "actions": [
+      {
+        "kind": "listing",
+        "url": "https://callapp.com/how-to/unlist-phone-number",
+        "method": "form"
+      }
+    ]
+  },
+  {
+    "id": "caller-eyecon",
+    "name": "Eyecon",
+    "aliases": [
+      "ايكون",
+      "آيكون",
+      "اي كون",
+      "eyecon"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.eyecon-app.com/privacy-policy/",
+    "notes": {
+      "en": "Eyecon’s help page explains deleting the account inside the app; it is not a stand-alone unlisting form.",
+      "ar": "دليل Eyecon يشرح حذف الحساب من التطبيق؛ لا يعرض زرًا لإخفاء إدراج فقط."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.eyecon-app.com/ufaq/how-can-i-delete-my-account/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "caller-getcontact",
+    "name": "Getcontact",
+    "aliases": [
+      "جيت كونتاكت",
+      "جيت كونتكت",
+      "جيتكونتكت",
+      "getcontact"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://getcontact.com/en/privacy-overview",
+    "notes": {
+      "en": "Visibility controls are distinct from deleting profile data and the account. Availability varies by country.",
+      "ar": "إخفاء الظهور من إعدادات الرؤية يختلف عن حذف بيانات الملف والحساب. الإتاحة تختلف حسب البلد."
+    },
+    "actions": [
+      {
+        "kind": "listing",
+        "url": "https://support.getcontact.com/hc/en-us/articles/40414557497362-Can-I-unlist-my-number-from-the-Getcontact-directory",
+        "method": "instructions"
+      },
+      {
+        "kind": "privacy-guide",
+        "url": "https://support.getcontact.com/hc/en-us/articles/40414613069458-Can-I-delete-my-data-permanently-from-Getcontact",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "caller-hiya",
+    "name": "Hiya",
+    "aliases": [
+      "هيا",
+      "هايا",
+      "hiya",
+      "samsung smart call",
+      "مستر نمبر",
+      "mr number"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.hiya.com/hc/en-us/articles/360001093027-Manage-My-Data",
+    "notes": {
+      "en": "Choose Change or Remove Caller ID on the Manage My Data page. Comments and other data have separate routes.",
+      "ar": "اختَر تغيير أو إزالة هوية المتصل في صفحة إدارة البيانات. إزالة التعليقات أو غيرها من البيانات مسار منفصل."
+    },
+    "actions": [
+      {
+        "kind": "listing",
+        "url": "https://support.hiya.com/hc/en-us/articles/360001093027-Manage-My-Data",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "caller-numbuster",
+    "name": "NumBuster",
+    "aliases": [
+      "نم باستر",
+      "نام باستر",
+      "نمبر باستر",
+      "numbuster"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://numbuster.com/en/remove-personal-data/",
+    "notes": {
+      "en": "Read the official personal-data deletion page. Deletion is different from changing the display name.",
+      "ar": "راجع صفحة حذف البيانات الشخصية. الحذف ليس مجرد تغيير الاسم الذي يظهر للمتصلين."
+    },
+    "actions": [
+      {
+        "kind": "deletion",
+        "url": "https://numbuster.com/en/remove-personal-data/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "caller-syncme",
+    "name": "Sync.ME",
+    "aliases": [
+      "سينك مي",
+      "سينكمي",
+      "syncme",
+      "sync.me"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://sync.me/unsubscribe/",
+    "notes": {
+      "en": "Use the official listing opt-out page. This does not establish deletion of an account or removal from other services.",
+      "ar": "استخدم صفحة إلغاء الإدراج الرسمية. لا تفترض أن ذلك يحذف الحساب أو يمنع ظهور الرقم في خدمات أخرى."
+    },
+    "actions": [
+      {
+        "kind": "listing",
+        "url": "https://sync.me/unsubscribe/",
+        "method": "form"
+      }
+    ]
+  },
+  {
+    "id": "caller-truecaller",
+    "name": "Truecaller",
+    "aliases": [
+      "تروكولر",
+      "ترو كولر",
+      "تروكالر",
+      "ترو كالر",
+      "truecaller"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.truecaller.com/support/solutions/articles/81000392599",
+    "notes": {
+      "en": "If you have an active account, follow the deactivation instructions before requesting number unlisting. Unlisting is not account deletion.",
+      "ar": "إذا كان عندك حساب نشط، راجع خطوات تعطيله قبل طلب إخفاء رقمك من دليل البحث. الإخفاء ليس حذف الحساب."
+    },
+    "actions": [
+      {
+        "kind": "listing",
+        "url": "https://www.truecaller.com/unlisting",
+        "method": "form"
+      },
+      {
+        "kind": "privacy-guide",
+        "url": "https://support.truecaller.com/support/solutions/articles/81000392559-how-do-i-deactivate-and-delete-my-truecaller-account-",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "caller-whoscall",
+    "name": "Whoscall",
+    "aliases": [
+      "هوز كول",
+      "ووز كول",
+      "هوزكول",
+      "whoscall"
+    ],
+    "category": "caller-id",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://web.whoscall.com/en/privacy",
+    "notes": {
+      "en": "Start with the privacy policy and regional options. This is not a direct number-unlisting form.",
+      "ar": "ابدأ بسياسة الخصوصية والتعليمات الخاصة ببلدك. هذا ليس نموذج إخفاء مباشر للرقم."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://web.whoscall.com/en/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-adobe",
+    "name": "Adobe",
+    "aliases": [
+      "أدوبي",
+      "ادوبي",
+      "فوتوشوب",
+      "adobe",
+      "photoshop"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.adobe.com/privacy/location-specific-notice.html",
+    "notes": {
+      "en": "Read Adobe’s location-specific privacy notice for the applicable data-request route.",
+      "ar": "راجع إشعار Adobe الخاص بمنطقتك للعثور على مسار طلب البيانات المنطبق."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.adobe.com/privacy/location-specific-notice.html",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-amazon",
+    "name": "Amazon · Account Privacy",
+    "aliases": [
+      "امازون",
+      "أمازون",
+      "amazon"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://digprjsurvey.amazon.com/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+    "notes": {
+      "en": "Start with the Amazon.com privacy notice and its linked options. Use the correct marketplace before making a request.",
+      "ar": "ابدأ بإشعار خصوصية Amazon.com وخياراته المرتبطة. استخدم متجر البلد الصحيح قبل تقديم الطلب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://digprjsurvey.amazon.com/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-anthropic",
+    "name": "Anthropic · Claude",
+    "aliases": [
+      "كلود",
+      "كلود اي اي",
+      "انثروبيك",
+      "أنثروبيك",
+      "anthropic",
+      "claude"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://privacy.claude.com/en/",
+    "notes": {
+      "en": "Find Anthropic’s official privacy guidance for Claude. Personal plans and organization accounts can have different controls.",
+      "ar": "اطّلع على إرشادات الخصوصية الرسمية لـClaude. قد تختلف الضوابط بين الحساب الشخصي وحساب المؤسسة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://privacy.claude.com/en/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-apple",
+    "name": "Apple · Data & Privacy",
+    "aliases": [
+      "ابل",
+      "آبل",
+      "أبل",
+      "apple",
+      "icloud",
+      "ايفون"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.apple.com/en-ie/102283",
+    "notes": {
+      "en": "Apple lets eligible users request a copy of account data and manage other options. Downloading data and deleting the account are different actions.",
+      "ar": "تتيح Apple طلب نسخة من بيانات الحساب وخيارات أخرى حسب الأهلية. تنزيل البيانات غير حذف الحساب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://privacy.apple.com/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-discord",
+    "name": "Discord",
+    "aliases": [
+      "ديسكورد",
+      "دسكورد",
+      "discord"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.discord.com/hc/en-us/articles/360004957991-Your-Discord-Data-Package",
+    "notes": {
+      "en": "Discord explains what its data package includes and how to request it in the app.",
+      "ar": "تشرح Discord محتويات حزمة البيانات وكيفية طلبها من التطبيق."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://support.discord.com/hc/en-us/articles/360004957991-Your-Discord-Data-Package",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-github",
+    "name": "GitHub",
+    "aliases": [
+      "جيت هاب",
+      "جيتهاب",
+      "غيت هاب",
+      "github"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://github.com/privacy",
+    "notes": {
+      "en": "GitHub’s privacy hub links to official policies. Public contributions, archives and account deletion have different effects.",
+      "ar": "يوفر مركز خصوصية GitHub الروابط الرسمية. تختلف آثار النشر العام وتصدير البيانات وحذف الحساب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://github.com/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-google",
+    "name": "Google · Data & Privacy",
+    "aliases": [
+      "جوجل",
+      "غوغل",
+      "قوقل",
+      "google",
+      "gmail",
+      "youtube",
+      "جيميل",
+      "يوتيوب"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.google.com/accounts/answer/7660719",
+    "notes": {
+      "en": "Find Google Account activity and data controls. Google Takeout exports data and does not delete it.",
+      "ar": "اعثر على إعدادات النشاط والبيانات في حساب Google. أداة Takeout تصدّر البيانات ولا تحذفها."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://myaccount.google.com/data-and-privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-grok",
+    "name": "Grok · xAI",
+    "aliases": [
+      "grok",
+      "xai",
+      "جروك",
+      "غروك",
+      "اكس اي اي",
+      "ايلون ماسك",
+      "elon musk"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://help.x.com/en/using-x/about-grok",
+    "notes": {
+      "en": "Read the provider privacy notice for the standalone Grok service. Grok inside X has a separate X Help workflow.",
+      "ar": "راجع إشعار الخصوصية لخدمة Grok المستقلة. استخدام Grok داخل X له إعدادات وتعليمات أخرى في مركز مساعدة X."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://x.ai/legal/privacy-policy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-instagram",
+    "name": "Instagram · Accounts Center",
+    "aliases": [
+      "انستغرام",
+      "انستجرام",
+      "انستا",
+      "instagram",
+      "meta",
+      "ميتا"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://about.fb.com/news/2023/01/centralizing-apps-settings-in-accounts-center/",
+    "notes": {
+      "en": "Use Information and permissions in Accounts Center for Instagram data. Choose the relevant profile before taking any action.",
+      "ar": "من مركز الحسابات افتح المعلومات والأذونات الخاصة ببيانات Instagram. اختر الحساب الصحيح قبل أي إجراء."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://accountscenter.instagram.com/info_and_permissions/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-linkedin",
+    "name": "LinkedIn",
+    "aliases": [
+      "لينكد ان",
+      "لينكدإن",
+      "لينكدين",
+      "linkedin",
+      "microsoft",
+      "مايكروسوفت"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.linkedin.com/help/linkedin/answer/a1339364/downloading-your-account-data?lang=en",
+    "notes": {
+      "en": "LinkedIn shows how to get a copy of your account data.",
+      "ar": "تشرح LinkedIn كيفية تنزيل نسخة من بيانات حسابك."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.linkedin.com/help/linkedin/answer/a1339364/downloading-your-account-data?lang=en",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-meta",
+    "name": "Meta · Privacy Center",
+    "aliases": [
+      "فيسبوك",
+      "ميتا",
+      "meta",
+      "فيس بوك",
+      "facebook"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://about.fb.com/news/2023/01/centralizing-apps-settings-in-accounts-center/",
+    "notes": {
+      "en": "Use Meta Privacy Center or Accounts Center to find controls for your Facebook account. Options and sign-in requirements vary.",
+      "ar": "استخدم مركز خصوصية Meta أو مركز الحسابات للعثور على إعدادات حساب Facebook. تختلف الخيارات ومتطلبات تسجيل الدخول."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.facebook.com/privacy/center/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-microsoft",
+    "name": "Microsoft · Account Privacy",
+    "aliases": [
+      "مايكروسوفت",
+      "مايكروسوف",
+      "ميكروسوفت",
+      "مایکروسافت",
+      "microsoft",
+      "outlook",
+      "xbox"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.microsoft.com/en-us/accounts-billing/security/view-your-data-on-the-privacy-dashboard",
+    "notes": {
+      "en": "Use Microsoft’s privacy dashboard to view or clear certain account activity. Work and school accounts may have separate controls.",
+      "ar": "استخدم لوحة خصوصية Microsoft لعرض بعض نشاط الحساب أو مسحه. حسابات العمل والمدرسة قد تخضع لإعدادات منفصلة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://account.microsoft.com/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-netflix",
+    "name": "Netflix",
+    "aliases": [
+      "نتفلكس",
+      "نتفليكس",
+      "نيتفلكس",
+      "netflix"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://help.netflix.com/en/node/100624",
+    "notes": {
+      "en": "Netflix describes what information it holds and how to request a copy.",
+      "ar": "توضح Netflix المعلومات التي تحتفظ بها وكيفية طلب نسخة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://help.netflix.com/en/node/100624",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-nvidia",
+    "name": "NVIDIA",
+    "aliases": [
+      "انفيديا",
+      "إنفيديا",
+      "ان فيديا",
+      "nvidia"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.nvidia.com/en-eu/about-nvidia/privacy-center/",
+    "notes": {
+      "en": "NVIDIA’s privacy center links to available controls and information.",
+      "ar": "يوفر مركز خصوصية NVIDIA روابط لأدوات التحكم والمعلومات المتاحة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.nvidia.com/en-eu/about-nvidia/privacy-center/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-openai",
+    "name": "OpenAI · ChatGPT",
+    "aliases": [
+      "اوبن اي اي",
+      "أوبن إيه آي",
+      "اوبن ايه اي",
+      "شات جي بي تي",
+      "شات جي بي تي",
+      "chatgpt",
+      "open ai"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://privacy.openai.com/",
+    "notes": {
+      "en": "The Privacy Center separates data access, training opt-out and ChatGPT account deletion. Pick the action you actually want.",
+      "ar": "يفصل مركز الخصوصية بين طلب البيانات وإيقاف استخدامها في التدريب وحذف حساب ChatGPT. اختر إجراءك بدقة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://privacy.openai.com/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-paypal",
+    "name": "PayPal",
+    "aliases": [
+      "باي بال",
+      "بيبال",
+      "paypal"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://securepayments.paypal.com/us/cshelp/article/how-can-i-access-my-personal-data-help366",
+    "notes": {
+      "en": "This U.S. help article shows how to access personal data; check your local PayPal site for applicable options.",
+      "ar": "يشرح دليل الولايات المتحدة طريقة الوصول لبياناتك؛ راجع موقع PayPal المحلي لمعرفة الخيارات المنطبقة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://securepayments.paypal.com/us/cshelp/article/how-can-i-access-my-personal-data-help366",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-reddit",
+    "name": "Reddit",
+    "aliases": [
+      "ريديت",
+      "رديت",
+      "reddit"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.reddithelp.com/hc/en-us/articles/360043048352-How-do-I-request-a-copy-of-my-Reddit-data-and-information",
+    "notes": {
+      "en": "Reddit provides instructions and a data-request form. Use the account the request concerns.",
+      "ar": "يوفر Reddit تعليمات ونموذجًا لطلب نسخة من بياناتك. استخدم الحساب المعني بالطلب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://support.reddithelp.com/hc/en-us/articles/360043048352-How-do-I-request-a-copy-of-my-Reddit-data-and-information",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-samsung",
+    "name": "Samsung · Privacy",
+    "aliases": [
+      "سامسونج",
+      "سامسونغ",
+      "samsung",
+      "جالاكسي",
+      "جالكسي"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://privacy.samsung.com/",
+    "notes": {
+      "en": "Use Samsung’s privacy portal. Available rights and account flows depend on service and region.",
+      "ar": "استخدم بوابة خصوصية Samsung. تختلف الخيارات حسب الخدمة والمنطقة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://privacy.samsung.com/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-snapchat",
+    "name": "Snapchat · Snap",
+    "aliases": [
+      "سناب شات",
+      "سناب",
+      "سنابتشات",
+      "snapchat",
+      "snap"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://help.snapchat.com/hc/en-us/articles/7012305371156-How-do-I-download-my-data-from-Snapchat",
+    "notes": {
+      "en": "Snap’s support guide explains downloading My Data and which information may be included.",
+      "ar": "يشرح دليل Snap تنزيل «بياناتي» وما قد يتضمنه الملف."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://help.snapchat.com/hc/en-us/articles/7012305371156-How-do-I-download-my-data-from-Snapchat",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-spotify",
+    "name": "Spotify",
+    "aliases": [
+      "سبوتيفاي",
+      "سبوتيفاى",
+      "spotify"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.spotify.com/us/safetyandprivacy/personal-data-collected",
+    "notes": {
+      "en": "Spotify explains what personal data it collects and where to find the account data controls.",
+      "ar": "تشرح Spotify البيانات الشخصية التي تجمعها وتدلّك على إعدادات بيانات الحساب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.spotify.com/us/safetyandprivacy/personal-data-collected",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-starlink",
+    "name": "Starlink",
+    "aliases": [
+      "ستارلينك",
+      "ستار لينك",
+      "starlink",
+      "spacex",
+      "ايلون ماسك",
+      "elon musk"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://starlink.com/legal/documents/DOC-1000-41799-67",
+    "notes": {
+      "en": "Start with Starlink’s global privacy policy and verify the applicable location and request route.",
+      "ar": "ابدأ بسياسة الخصوصية العامة لـStarlink وتحقق من المسار المخصص لبلدك."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://starlink.com/legal/documents/DOC-1000-41799-67",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-telegram",
+    "name": "Telegram",
+    "aliases": [
+      "تليجرام",
+      "تلغرام",
+      "تيليجرام",
+      "تيليغرام",
+      "telegram"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://telegram.org/privacy",
+    "notes": {
+      "en": "Telegram’s privacy policy explains account-data controls and account deletion. Read the consequences before deleting.",
+      "ar": "تشرح سياسة Telegram التحكم في بيانات الحساب وحذفه. اقرأ آثار الحذف قبل تنفيذه."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://telegram.org/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-tesla",
+    "name": "Tesla",
+    "aliases": [
+      "tesla",
+      "تسلا",
+      "ايلون ماسك",
+      "elon musk"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.tesla.com/support/privacy",
+    "notes": {
+      "en": "Tesla explains how to request a copy of data tied to your Tesla account. Availability and included data vary.",
+      "ar": "تشرح Tesla طريقة طلب نسخة من البيانات المرتبطة بحسابك، وقد تختلف الإتاحة والبيانات المشمولة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.tesla.com/support/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-tiktok",
+    "name": "TikTok",
+    "aliases": [
+      "تيك توك",
+      "تيكتوك",
+      "tiktok"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data",
+    "notes": {
+      "en": "TikTok documents how to request a copy in the app. An export is not a deletion request.",
+      "ar": "تشرح TikTok طلب نسخة من البيانات من التطبيق. التصدير ليس طلب حذف."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-whatsapp",
+    "name": "WhatsApp",
+    "aliases": [
+      "واتساب",
+      "واتس اب",
+      "واتس",
+      "whatsapp",
+      "meta",
+      "ميتا"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://faq.whatsapp.com/526463418847093/",
+    "notes": {
+      "en": "Find instructions to request an account-information report in the app. That report does not include message contents.",
+      "ar": "تشرح الصفحة طلب تقرير معلومات الحساب من التطبيق. التقرير لا يتضمن محتوى الرسائل."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://faq.whatsapp.com/526463418847093/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-x",
+    "name": "X · Twitter",
+    "aliases": [
+      "x",
+      "تويتر",
+      "اكس",
+      "ايلون ماسك",
+      "elon musk",
+      "twitter"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://help.x.com/en/managing-your-account/accessing-your-x-data",
+    "notes": {
+      "en": "X documents viewing and downloading account data. Check Privacy and safety for sharing controls.",
+      "ar": "تشرح X الاطلاع على بيانات الحساب وتنزيلها. راجع الخصوصية والأمان لإعدادات المشاركة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://help.x.com/en/managing-your-account/accessing-your-x-data",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-zoom",
+    "name": "Zoom",
+    "aliases": [
+      "زوم",
+      "زووم",
+      "zoom"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-08",
+    "source": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+    "notes": {
+      "en": "Use the privacy statement to find request options for your region and account.",
+      "ar": "راجع بيان الخصوصية للعثور على خيارات الطلب المناسبة لمنطقتك وحسابك."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "epsilon",
     "name": "Epsilon",
     "category": "marketing",

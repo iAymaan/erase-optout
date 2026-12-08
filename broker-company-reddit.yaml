@@ -1,0 +1,26 @@
+{
+  "id": "company-reddit",
+  "name": "Reddit",
+  "aliases": [
+    "ريديت",
+    "رديت",
+    "reddit"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.reddithelp.com/hc/en-us/articles/360043048352-How-do-I-request-a-copy-of-my-Reddit-data-and-information",
+  "notes": {
+    "en": "Reddit provides instructions and a data-request form. Use the account the request concerns.",
+    "ar": "يوفر Reddit تعليمات ونموذجًا لطلب نسخة من بياناتك. استخدم الحساب المعني بالطلب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/360043048352-How-do-I-request-a-copy-of-my-Reddit-data-and-information",
+      "method": "instructions"
+    }
+  ]
+}

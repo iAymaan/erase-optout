@@ -72,3 +72,15 @@ test("the application shell prohibits outbound connections and form submission",
   assert.match(html,/form-action 'none'/);
   assert.match(html,/name="referrer" content="no-referrer"/);
 });
+
+test("privacy guides, common Arabic aliases and GPC remain separate",()=>{
+  const catalog=C.catalog(raw);
+  assert.equal(C.gpcStatus(true),"gpcOn");
+  assert.equal(C.gpcStatus(false),"gpcOff");
+  assert.equal(C.gpcStatus(undefined),"gpcUnknown");
+  assert.ok(C.filter(catalog,"أوبن إيه آي","","","").some(x=>x.id==="company-openai"));
+  assert.ok(C.filter(catalog,"تروكولر","","caller-id","").some(x=>x.id==="caller-truecaller"));
+  assert.equal(C.filter(catalog,"unknown-company-z928","","","").length,0);
+  const test={id:"company-openai",kind:"privacy-guide",state:"planned",added:"2026-12-08",followUp:""};
+  assert.equal(C.validateTracker({format:C.SCHEMA,items:[test]},catalog).items.length,0);
+});

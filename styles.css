@@ -12,3 +12,7 @@ dialog{color:var(--fg);max-width:min(36rem,calc(100% - 1.5rem));max-height:calc(
 @media(prefers-reduced-motion:no-preference){button:not(:disabled):hover,.button:not([aria-disabled=true]):hover{filter:brightness(.95)}}
 
 .demo-note{border-inline-start:.23rem solid var(--ring);padding:.3rem .65rem;color:var(--muted);margin:.75rem 0;font-size:.92rem}
+
+.directory-group{grid-column:1/-1;margin:.5rem 0 0;font-size:1.15rem}.empty .button{margin:.3rem}.card a.button,.empty a.button{text-decoration:none;display:inline-block}
+
+.tracking-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1rem;margin:1rem 0 1.5rem}.tracking-panel p{margin:.45rem 0}.browser-guides{margin:.6rem 0 0;padding-inline-start:1.3rem}.browser-guides a{color:var(--ring)}

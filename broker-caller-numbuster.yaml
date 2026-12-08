@@ -1,0 +1,27 @@
+{
+  "id": "caller-numbuster",
+  "name": "NumBuster",
+  "aliases": [
+    "نم باستر",
+    "نام باستر",
+    "نمبر باستر",
+    "numbuster"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://numbuster.com/en/remove-personal-data/",
+  "notes": {
+    "en": "Read the official personal-data deletion page. Deletion is different from changing the display name.",
+    "ar": "راجع صفحة حذف البيانات الشخصية. الحذف ليس مجرد تغيير الاسم الذي يظهر للمتصلين."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://numbuster.com/en/remove-personal-data/",
+      "method": "instructions"
+    }
+  ]
+}

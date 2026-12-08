@@ -1,0 +1,28 @@
+{
+  "id": "company-samsung",
+  "name": "Samsung · Privacy",
+  "aliases": [
+    "سامسونج",
+    "سامسونغ",
+    "samsung",
+    "جالاكسي",
+    "جالكسي"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://privacy.samsung.com/",
+  "notes": {
+    "en": "Use Samsung’s privacy portal. Available rights and account flows depend on service and region.",
+    "ar": "استخدم بوابة خصوصية Samsung. تختلف الخيارات حسب الخدمة والمنطقة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://privacy.samsung.com/",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "company-meta",
+  "name": "Meta · Privacy Center",
+  "aliases": [
+    "فيسبوك",
+    "ميتا",
+    "meta",
+    "فيس بوك",
+    "facebook"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://about.fb.com/news/2023/01/centralizing-apps-settings-in-accounts-center/",
+  "notes": {
+    "en": "Use Meta Privacy Center or Accounts Center to find controls for your Facebook account. Options and sign-in requirements vary.",
+    "ar": "استخدم مركز خصوصية Meta أو مركز الحسابات للعثور على إعدادات حساب Facebook. تختلف الخيارات ومتطلبات تسجيل الدخول."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.facebook.com/privacy/center/",
+      "method": "instructions"
+    }
+  ]
+}

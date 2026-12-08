@@ -40,12 +40,12 @@
   </section>
 
   <nav class="tabs" aria-label="View" id="tabs">
-    <button type="button" aria-pressed="true" id="tab-catalog" data-t="catalog">Broker directory</button>
+    <button type="button" aria-pressed="true" id="tab-catalog" data-t="catalog">Privacy directory</button>
     <button type="button" aria-pressed="false" id="tab-tracker" data-t="tracker">My tracker</button>
   </nav>
 
   <section id="catalog" aria-labelledby="catalog-title">
-    <h2 id="catalog-title" data-t="catalog">Broker directory</h2>
+    <h2 id="catalog-title" data-t="catalog">Privacy directory</h2>
     <p class="muted" data-t="catalogIntro">Choose your goal, then check the broker’s official instructions and eligibility rules before sharing anything.</p>
     <div class="filters">
       <label><span data-t="search">Search by name</span><input type="search" id="query" maxlength="100" autocomplete="off" data-ph="searchPlaceholder" placeholder="Broker name"></label>
@@ -80,6 +80,17 @@
       <div><dt data-t="listing">Listing removal</dt><dd data-t="listingExplain">Can hide a public result. It does not necessarily delete source records or affect other sites.</dd></div>
     </dl>
   </aside>
+  <section class="tracking-panel" aria-labelledby="tracking-title">
+    <h2 id="tracking-title" data-t="trackingTitle">Limit tracking</h2>
+    <p class="muted" data-t="trackingIntro">Check the browser’s Global Privacy Control signal and use your browser’s own tracking settings.</p>
+    <p id="gpc-state" class="chip" role="status"></p>
+    <p class="muted" data-t="gpcLimit">GPC is a preference signal, not a tracker blocker. Erase detects the signal on this page only and does not turn it on.</p>
+    <ul class="browser-guides">
+      <li><a target="_blank" rel="noopener noreferrer" href="https://support.mozilla.org/en-US/kb/global-privacy-control" data-t="guideFirefox">Firefox: Global Privacy Control</a></li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://support.apple.com/guide/safari/prevent-cross-site-tracking-sfri40732/mac" data-t="guideSafari">Safari: prevent cross-site tracking (Mac)</a></li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://support.google.com/chrome/answer/95647" data-t="guideChrome">Chrome: manage third-party cookies</a></li>
+    </ul>
+  </section>
 </main>
 <footer class="container"><p data-t="footer">Independent project. Not a broker, a filing service, or legal advice. Availability and requirements can change.</p></footer>
 

@@ -3,15 +3,16 @@
   const C = globalThis.PrivacyCore;
   const L = {
     en:{
+      trackingTitle:"Limit tracking", trackingIntro:"Check the browser’s Global Privacy Control signal and use your browser’s own tracking settings.", gpcOn:"GPC signal detected in this browser.", gpcOff:"This browser reports that GPC is not enabled.", gpcUnknown:"This browser does not expose its GPC status here.", gpcLimit:"GPC signals a preference about sale or sharing of personal data where applicable. It does not block trackers. Erase reads the signal on this page only and cannot change your browser settings.", guideFirefox:"Firefox: Global Privacy Control",guideSafari:"Safari: prevent cross-site tracking (Mac)",guideChrome:"Chrome: manage third-party cookies",
       skip:"Skip to main content", name:"Erase", tagline:"LOCAL-FIRST · OPEN SOURCE",
-      headline:"Take your data off the list.", intro:"Find an official privacy portal, prepare your request, and keep track of what happened. You submit it directly to the broker.",
+      headline:"Take your data off the list.", intro:"Find an official privacy portal, prepare your request, and keep track of what happened. You use the provider’s official website.",
       private:"No account or personal details collected",official:"Verified links only",manual:"Nothing is sent automatically",
-      demo:"Browser demo: no live request sending. Do not enter personal information or use real records to test it.",tracked:"Tracked actions",pending:"Submitted / verifying",due:"Follow-ups due",catalog:"Broker directory",tracker:"My tracker",
-      catalogIntro:"Choose your goal, then check the broker’s official instructions and eligibility rules before sharing anything.",
-      search:"Search by name",searchPlaceholder:"Broker name",region:"Region",category:"Category",goal:"Goal",any:"All",filterStatus:"Filter status",
+      demo:"Browser demo: no live request sending. Do not enter personal information or use real records to test it.",tracked:"Tracked actions",pending:"Submitted / verifying",due:"Follow-ups due",catalog:"Privacy directory",tracker:"My tracker",
+      catalogIntro:"Search this verified directory of tech services, caller ID apps and data brokers. It does not search the internet or find personal records.",
+      search:"Search by name",searchPlaceholder:"e.g. OpenAI, Facebook, Apple",region:"Region",category:"Category",goal:"Goal",any:"All",filterStatus:"Filter status",
       trackerIntro:"Your labels and follow-up dates are saved in this browser only. A submission or reply is not proof that your information was deleted.",
       calendar:"Export calendar",export:"Export tracker",import:"Import tracker",clear:"Clear tracker",know:"Know what you’re asking for",
-      deletion:"Data deletion","sale-optout":"Sale / sharing opt-out",listing:"Listing removal",registry:"Centralized request portal",
+      deletion:"Data deletion","sale-optout":"Sale / sharing opt-out",listing:"Listing removal",registry:"Centralized request portal","privacy-guide":"Open privacy options","tech-company":"Tech company / service","caller-id":"Caller ID app",
       deletionExplain:"Asks a company to delete qualifying data it holds. Exceptions may apply.",
       saleExplain:"Asks a company to stop selling or sharing qualifying data. It does not erase existing records.",
       listingExplain:"Can hide a public result. It does not necessarily delete source records or affect other sites.",
@@ -22,7 +23,7 @@
       openPortal:"Open official portal",addTracker:"Add to tracker",draft:"Optional request draft",
       draftIntro:"A starting point only. Replace the brackets yourself and use the broker’s required form when applicable. This app never transmits the draft.",
       draftLanguage:"Draft language",copy:"Copy draft",copied:"Draft copied.",copyManual:"Select the text and copy it manually.",
-      source:"Official instructions",checked:"Link checked",nothing:"No directory entries match these filters.",missing:"The directory couldn’t be loaded. No unverified links are shown.",
+      source:"Official instructions",checked:"Link checked",nothing:"No match in this directory. Try another spelling or clear the filters. For U.S. data brokers, you can also check the official California directory.",clearFilters:"Clear filters",officialRegistry:"California data broker directory",techHeading:"Tech companies and services",callerHeading:"Caller ID and phone directories",brokerHeading:"Data brokers and official registries",missing:"The directory couldn’t be loaded. No unverified links are shown.",
       items:"matching sources",planned:"Planned",submitted:"Submitted",verification:"Waiting for verification",response:"Reply received",closed:"Closed by me",
       trackedMessage:"Added as planned. Opening a portal does not mean you submitted a request.",already:"Already in your tracker.",
       trackNone:"No actions in this view. Pick an action in the directory and add it to your tracker.",action:"Status",follow:"Follow-up date",past:"Follow-up due",
@@ -35,15 +36,16 @@
       US:"United States","CA-US":"California (US)",EU:"European Union",UK:"United Kingdom",GLOBAL:"Location varies",CA:"Canada",CH:"Switzerland",
     },
     ar:{
+      trackingTitle:"تقليل التتبع", trackingIntro:"تحقّق من إشارة الخصوصية GPC في متصفحك، واستخدم أدوات المتصفح نفسه لتقليل التتبع.",gpcOn:"إشارة GPC ظاهرة في هذا المتصفح.",gpcOff:"المتصفح يفيد بأن إشارة GPC غير مفعّلة.",gpcUnknown:"هذا المتصفح لا يعرض حالة GPC لهذه الصفحة.",gpcLimit:"إشارة GPC تعبّر عن تفضيلك بشأن بيع بياناتك أو مشاركتها حيث ينطبق ذلك. الإشارة لا تحظر المتتبعات، وErase يفحصها في هذه الصفحة فقط ولا يغيّر إعدادات متصفحك.",guideFirefox:"Firefox: تفعيل إشارة الخصوصية",guideSafari:"Safari: منع التتبع عبر المواقع على Mac",guideChrome:"Chrome: إدارة ملفات تعريف الارتباط للطرف الثالث",
       skip:"انتقل إلى المحتوى",name:"Erase | خصوصيتي",tagline:"محليّ أولًا · مفتوح المصدر",
       headline:"خد خطوة لاستعادة خصوصيتك.",intro:"اعثر على بوابة الخصوصية الرسمية، جهّز طلبك وتابع نتيجته. أنت من يرسل الطلب مباشرةً إلى الجهة.",
       private:"لا حساب ولا جمع لبياناتك الشخصية",official:"روابط متحقّق منها",manual:"لا إرسال تلقائي",
       demo:"نسخة المتصفح للتجربة: لا ترسل أي طلب. لا تدخل معلومات شخصية أو تستخدم سجلات حقيقية للاختبار.",tracked:"إجراءات مسجّلة",pending:"أُرسل أو قيد التحقق",due:"متابعات مستحقة",catalog:"دليل الجهات",tracker:"سجل المتابعة",
-      catalogIntro:"اختر هدفك وراجع تعليمات الجهة الرسمية وشروط الأهلية قبل مشاركة أي بيانات.",
-      search:"ابحث بالاسم",searchPlaceholder:"اسم الجهة",region:"المنطقة",category:"الفئة",goal:"نوع الطلب",any:"الكل",filterStatus:"فرز حسب الحالة",
+      catalogIntro:"ابحث في دليل شركات التقنية وتطبيقات كشف المتصل ووسطاء البيانات. البحث هنا لا يشمل الإنترنت ولا يبحث عن أي سجلات شخصية.",
+      search:"ابحث بالاسم",searchPlaceholder:"مثال: أوبن إيه آي، فيسبوك، آبل",region:"المنطقة",category:"الفئة",goal:"نوع الطلب",any:"الكل",filterStatus:"فرز حسب الحالة",
       trackerIntro:"يُحفظ ما تسجّله من حالات ومواعيد في هذا المتصفح فقط. إرسال الطلب أو تلقّي الرد لا يثبت حذف بياناتك.",
       calendar:"تصدير إلى التقويم",export:"تصدير السجل",import:"استيراد سجل",clear:"مسح السجل",know:"الفرق بين أنواع الطلبات",
-      deletion:"حذف البيانات","sale-optout":"إيقاف البيع أو المشاركة",listing:"إزالة إدراج عام",registry:"بوابة طلب موحّدة",
+      deletion:"حذف البيانات","sale-optout":"إيقاف البيع أو المشاركة",listing:"إزالة إدراج عام",registry:"بوابة طلب موحّدة","privacy-guide":"افتح خيارات الخصوصية","tech-company":"شركة أو خدمة تقنية","caller-id":"تطبيق كشف المتصل",
       deletionExplain:"تطلب حذف البيانات التي تنطبق عليها الشروط. قد تُستثنى بعض البيانات.",
       saleExplain:"تطلب وقف بيع بيانات معيّنة أو مشاركتها. لا يحذف هذا الطلب السجلات الموجودة.",
       listingExplain:"قد يُخفي نتيجة عامة، لكنه لا يحذف بالضرورة السجلات الأصلية أو يغيّر ما في المواقع الأخرى.",
@@ -54,7 +56,7 @@
       openPortal:"افتح البوابة الرسمية",addTracker:"أضف إلى السجل",draft:"مسودة طلب اختيارية",
       draftIntro:"نقطة بداية فقط. استبدل ما بين الأقواس بنفسك، واستخدم نموذج الجهة إذا كان مطلوبًا. هذه الأداة لا ترسل المسودة.",
       draftLanguage:"لغة المسودة",copy:"نسخ المسودة",copied:"تم نسخ المسودة.",copyManual:"حدّد النص وانسخه يدويًا.",
-      source:"التعليمات الرسمية",checked:"آخر تحقق من الرابط",nothing:"لا توجد نتائج مطابقة للفلاتر.",missing:"لم يُحمّل الدليل. لن نعرض روابط غير متحقّق منها.",
+      source:"التعليمات الرسمية",checked:"آخر تحقق من الرابط",nothing:"لا توجد نتيجة في الدليل. جرّب كتابة الاسم بطريقة أخرى أو امسح الفلاتر. لوسطاء البيانات في الولايات المتحدة، جرّب سجل كاليفورنيا الرسمي.",clearFilters:"مسح الفلاتر",officialRegistry:"سجل وسطاء البيانات في كاليفورنيا",techHeading:"شركات التقنية وخدماتها",callerHeading:"كشف هوية المتصل ودلائل الأرقام",brokerHeading:"وسطاء البيانات والسجلات الرسمية",missing:"لم يُحمّل الدليل. لن نعرض روابط غير متحقّق منها.",
       items:"جهة مطابقة",planned:"مخطَّط له",submitted:"أرسلته",verification:"بانتظار التحقق",response:"وصلني رد",closed:"أغلقته بنفسي",
       trackedMessage:"أُضيف بصفته مخطّطًا له. فتح البوابة لا يعني إرسال الطلب.",already:"هذا الإجراء موجود في السجل.",
       trackNone:"لا توجد إجراءات في هذا العرض. اختر إجراءً من الدليل وأضفه إلى سجلك.",action:"الحالة",follow:"موعد المتابعة",past:"متابعة مستحقة",
@@ -110,6 +112,7 @@
     $("language").textContent=lang==="ar"?"English":"العربية";
     $("language").lang=lang==="ar"?"en":"ar";$("language").dir=lang==="ar"?"ltr":"rtl";
     $("region").title=t("knownRegion");
+    $("gpc-state").textContent=t(C.gpcStatus(navigator.globalPrivacyControl));
     options($("region"),[...new Set(rows.flatMap(r=>r.regions))].sort(),true);
     options($("category"),[...new Set(rows.map(r=>r.category))].sort(),true);
     options($("goal"),C.KINDS,true);
@@ -134,8 +137,22 @@
     const filtered=C.filter(rows,$("query").value,$("region").value,$("category").value,kind);
     $("result-count").textContent=digits(filtered.length)+" "+t("items");
     const cards=$("cards");cards.replaceChildren();
-    if(!filtered.length){cards.append(el("p",t(rows.length?"nothing":"missing"),"empty"));return;}
-    for(const row of filtered){
+    if(!filtered.length){
+      const empty=el("div","","empty");
+      empty.append(el("p",t(rows.length?"nothing":"missing")));
+      if(rows.length){
+        if(["region","category","goal"].some(id=>$(id).value))empty.append(button(t("clearFilters"),()=>{for(const id of ["region","category","goal"])$(id).value="";renderCatalog();}));
+        empty.append(link(t("officialRegistry"),"https://cppa.ca.gov/data_broker_registry/","button"));
+      }
+      cards.append(empty);return;
+    }
+    const priority=["company-meta","company-instagram","company-whatsapp","company-x","company-grok","company-tesla","company-microsoft","company-apple","company-google","company-openai","caller-truecaller","caller-getcontact","caller-hiya","caller-callapp"];
+    const rank=r=>priority.includes(r.id)?priority.indexOf(r.id):priority.length;
+    for(const [sectionType, heading] of [["tech-company","techHeading"],["caller-id","callerHeading"],["other","brokerHeading"]]){
+      const section=filtered.filter(r=>(["tech-company","caller-id"].includes(r.category)?r.category:"other")===sectionType).sort((a,b)=>rank(a)-rank(b));
+      if(!section.length)continue;
+      cards.append(el("h3",t(heading),"directory-group"));
+      for(const row of section){
       const card=el("article","","card"), chips=el("div","","chips"), title=el("h3",row.name);
       title.dir="auto";
       for(const badge of [row.category,...row.regions])chips.append(el("span",t(badge),"chip"));
@@ -145,9 +162,10 @@
       verified.append(link(t("source"),row.source)," · ",right);
       const actions=el("div","","actions");
       for(const a of row.actions.filter(x=>!kind||x.kind===kind))
-        actions.append(button(t(a.kind),()=>openRequest(row,a)));
+        actions.append(a.kind==="privacy-guide"?link(t(a.kind),a.url,"button"):button(t(a.kind),()=>openRequest(row,a)));
       card.append(title,chips,info,verified,actions);
       cards.append(card);
+      }
     }
   }
   function renderTracker(){

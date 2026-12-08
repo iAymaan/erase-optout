@@ -1,0 +1,27 @@
+{
+  "id": "company-netflix",
+  "name": "Netflix",
+  "aliases": [
+    "نتفلكس",
+    "نتفليكس",
+    "نيتفلكس",
+    "netflix"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://help.netflix.com/en/node/100624",
+  "notes": {
+    "en": "Netflix describes what information it holds and how to request a copy.",
+    "ar": "توضح Netflix المعلومات التي تحتفظ بها وكيفية طلب نسخة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://help.netflix.com/en/node/100624",
+      "method": "instructions"
+    }
+  ]
+}

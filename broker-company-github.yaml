@@ -1,0 +1,27 @@
+{
+  "id": "company-github",
+  "name": "GitHub",
+  "aliases": [
+    "جيت هاب",
+    "جيتهاب",
+    "غيت هاب",
+    "github"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://github.com/privacy",
+  "notes": {
+    "en": "GitHub’s privacy hub links to official policies. Public contributions, archives and account deletion have different effects.",
+    "ar": "يوفر مركز خصوصية GitHub الروابط الرسمية. تختلف آثار النشر العام وتصدير البيانات وحذف الحساب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://github.com/privacy",
+      "method": "instructions"
+    }
+  ]
+}

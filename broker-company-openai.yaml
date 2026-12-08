@@ -1,0 +1,30 @@
+{
+  "id": "company-openai",
+  "name": "OpenAI · ChatGPT",
+  "aliases": [
+    "اوبن اي اي",
+    "أوبن إيه آي",
+    "اوبن ايه اي",
+    "شات جي بي تي",
+    "شات جي بي تي",
+    "chatgpt",
+    "open ai"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://privacy.openai.com/",
+  "notes": {
+    "en": "The Privacy Center separates data access, training opt-out and ChatGPT account deletion. Pick the action you actually want.",
+    "ar": "يفصل مركز الخصوصية بين طلب البيانات وإيقاف استخدامها في التدريب وحذف حساب ChatGPT. اختر إجراءك بدقة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://privacy.openai.com/",
+      "method": "instructions"
+    }
+  ]
+}

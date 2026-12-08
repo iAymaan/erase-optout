@@ -1,0 +1,28 @@
+{
+  "id": "company-telegram",
+  "name": "Telegram",
+  "aliases": [
+    "تليجرام",
+    "تلغرام",
+    "تيليجرام",
+    "تيليغرام",
+    "telegram"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://telegram.org/privacy",
+  "notes": {
+    "en": "Telegram’s privacy policy explains account-data controls and account deletion. Read the consequences before deleting.",
+    "ar": "تشرح سياسة Telegram التحكم في بيانات الحساب وحذفه. اقرأ آثار الحذف قبل تنفيذه."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://telegram.org/privacy",
+      "method": "instructions"
+    }
+  ]
+}

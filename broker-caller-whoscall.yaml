@@ -1,0 +1,27 @@
+{
+  "id": "caller-whoscall",
+  "name": "Whoscall",
+  "aliases": [
+    "هوز كول",
+    "ووز كول",
+    "هوزكول",
+    "whoscall"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://web.whoscall.com/en/privacy",
+  "notes": {
+    "en": "Start with the privacy policy and regional options. This is not a direct number-unlisting form.",
+    "ar": "ابدأ بسياسة الخصوصية والتعليمات الخاصة ببلدك. هذا ليس نموذج إخفاء مباشر للرقم."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://web.whoscall.com/en/privacy",
+      "method": "instructions"
+    }
+  ]
+}

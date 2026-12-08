@@ -1,0 +1,33 @@
+{
+  "id": "caller-truecaller",
+  "name": "Truecaller",
+  "aliases": [
+    "تروكولر",
+    "ترو كولر",
+    "تروكالر",
+    "ترو كالر",
+    "truecaller"
+  ],
+  "category": "caller-id",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.truecaller.com/support/solutions/articles/81000392599",
+  "notes": {
+    "en": "If you have an active account, follow the deactivation instructions before requesting number unlisting. Unlisting is not account deletion.",
+    "ar": "إذا كان عندك حساب نشط، راجع خطوات تعطيله قبل طلب إخفاء رقمك من دليل البحث. الإخفاء ليس حذف الحساب."
+  },
+  "actions": [
+    {
+      "kind": "listing",
+      "url": "https://www.truecaller.com/unlisting",
+      "method": "form"
+    },
+    {
+      "kind": "privacy-guide",
+      "url": "https://support.truecaller.com/support/solutions/articles/81000392559-how-do-i-deactivate-and-delete-my-truecaller-account-",
+      "method": "instructions"
+    }
+  ]
+}

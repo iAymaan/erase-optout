@@ -1,0 +1,29 @@
+{
+  "id": "company-instagram",
+  "name": "Instagram · Accounts Center",
+  "aliases": [
+    "انستغرام",
+    "انستجرام",
+    "انستا",
+    "instagram",
+    "meta",
+    "ميتا"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://about.fb.com/news/2023/01/centralizing-apps-settings-in-accounts-center/",
+  "notes": {
+    "en": "Use Information and permissions in Accounts Center for Instagram data. Choose the relevant profile before taking any action.",
+    "ar": "من مركز الحسابات افتح المعلومات والأذونات الخاصة ببيانات Instagram. اختر الحساب الصحيح قبل أي إجراء."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://accountscenter.instagram.com/info_and_permissions/",
+      "method": "instructions"
+    }
+  ]
+}

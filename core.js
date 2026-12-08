@@ -1,6 +1,6 @@
 (function (root) {
   "use strict";
-  const KINDS = Object.freeze(["deletion", "sale-optout", "listing", "registry"]);
+  const KINDS = Object.freeze(["deletion", "sale-optout", "listing", "registry", "privacy-guide"]);
   const STATES = Object.freeze(["planned", "submitted", "verification", "response", "closed"]);
   const ID = /^[a-z0-9][a-z0-9-]{0,59}$/;
   const KEY = "erase-web-tracker-v1";
@@ -26,7 +26,7 @@
         if (!a || !KINDS.includes(a.kind) || !secureURL(a.url) || !["form", "portal", "instructions"].includes(a.method)) continue;
         if (!actions.has(a.kind)) actions.set(a.kind, {kind:a.kind, url:secureURL(a.url), method:a.method, notes:notes(a.notes)});
       }
-      if (actions.size && !result.has(row.id)) result.set(row.id, {id:row.id, name:text(row.name).slice(0,120), category:ID.test(row.category ?? "") ? row.category : "other", regions:[...new Set(ids(row.regions))], verified:row.verified, source:secureURL(row.source), notes:notes(row.notes), actions:[...actions.values()]});
+      if (actions.size && !result.has(row.id)) result.set(row.id, {id:row.id, name:text(row.name).slice(0,120), aliases:Array.isArray(row.aliases)?row.aliases.slice(0,25).map(x=>text(x).slice(0,80)).filter(Boolean):[], category:ID.test(row.category ?? "") ? row.category : "other", regions:[...new Set(ids(row.regions))], verified:row.verified, source:secureURL(row.source), notes:notes(row.notes), actions:[...actions.values()]});
     }
     return [...result.values()].sort((a,b)=>a.name.localeCompare(b.name,"en"));
   }
@@ -37,7 +37,7 @@
     const out = new Map();
     let skipped = 0;
     for (const x of raw.items) {
-      if (!x || typeof x.id!=="string" || typeof x.kind!=="string" || !find(all,x.id,x.kind) ||
+      if (!x || typeof x.id!=="string" || typeof x.kind!=="string" || !find(all,x.id,x.kind) || x.kind==="privacy-guide" ||
           (x.kind==="registry" && find(all,x.id,x.kind).method==="instructions") ||
           !STATES.includes(x.state) || !date(x.added) || !(x.followUp==="" || date(x.followUp)) || out.has(key(x.id,x.kind))) {
         skipped++;
@@ -95,10 +95,16 @@
       "إلى فريق الخصوصية في "+name+"،\n\n"+goalText+"\n\nيرجى توضيح الحد الأدنى من المعلومات المطلوبة للتحقق والخطوة التالية الآمنة. سأشارك فقط المعلومات المطلوبة عبر قناتكم الرسمية.\n\nشكرًا،\n[الاسم عند الحاجة]":
       "Hello "+name+" privacy team,\n\n"+goalText+"\n\nPlease tell me what minimum information you need to verify my request and the next secure step. I will provide only the required information through your official channel.\n\nThank you,\n[Name only if required]";
   }
+  const normalizeName = v => text(v).normalize("NFKC").toLocaleLowerCase().replace(/[أإآٱ]/g,"ا").replace(/[ـ\u064b-\u065f]/g,"").replace(/[ىی]/g,"ي").replace(/[^\p{L}\p{N}]+/gu,"");
   function filter(rows,query,region,category,kind){
-    const q=(query??"").trim().toLocaleLowerCase();
-    return rows.filter((r)=>(!q||r.name.toLocaleLowerCase().includes(q))&&(!region||r.regions.includes(region))&&(!category||r.category===category)&&(!kind||r.actions.some(a=>a.kind===kind)));
+    const q=normalizeName(query);
+    return rows.filter((r)=>{
+      const candidates=[r.name,...(r.aliases||[])].map(normalizeName);
+      const matches=!q||candidates.some(v=>q.length===1?v===q:v.includes(q));
+      return matches&&(!region||r.regions.includes(region))&&(!category||r.category===category)&&(!kind||r.actions.some(a=>a.kind===kind));
+    });
   }
-  const api=Object.freeze({KINDS,STATES,KEY,SCHEMA,date,secureURL,catalog,key,find,validateTracker,today,due,toICS,draft,filter});
+  const gpcStatus = value => value===true?"gpcOn":value===false?"gpcOff":"gpcUnknown";
+  const api=Object.freeze({gpcStatus,KINDS,STATES,KEY,SCHEMA,date,secureURL,catalog,key,find,validateTracker,today,due,toICS,draft,filter});
   if(typeof module!=="undefined")module.exports=api;else root.PrivacyCore=api;
 })(globalThis);

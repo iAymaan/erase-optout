@@ -1,0 +1,31 @@
+{
+  "id": "company-google",
+  "name": "Google · Data & Privacy",
+  "aliases": [
+    "جوجل",
+    "غوغل",
+    "قوقل",
+    "google",
+    "gmail",
+    "youtube",
+    "جيميل",
+    "يوتيوب"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.google.com/accounts/answer/7660719",
+  "notes": {
+    "en": "Find Google Account activity and data controls. Google Takeout exports data and does not delete it.",
+    "ar": "اعثر على إعدادات النشاط والبيانات في حساب Google. أداة Takeout تصدّر البيانات ولا تحذفها."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://myaccount.google.com/data-and-privacy",
+      "method": "instructions"
+    }
+  ]
+}

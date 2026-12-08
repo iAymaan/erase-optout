@@ -1,0 +1,29 @@
+{
+  "id": "company-starlink",
+  "name": "Starlink",
+  "aliases": [
+    "ستارلينك",
+    "ستار لينك",
+    "starlink",
+    "spacex",
+    "ايلون ماسك",
+    "elon musk"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://starlink.com/legal/documents/DOC-1000-41799-67",
+  "notes": {
+    "en": "Start with Starlink’s global privacy policy and verify the applicable location and request route.",
+    "ar": "ابدأ بسياسة الخصوصية العامة لـStarlink وتحقق من المسار المخصص لبلدك."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://starlink.com/legal/documents/DOC-1000-41799-67",
+      "method": "instructions"
+    }
+  ]
+}

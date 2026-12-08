@@ -1,0 +1,26 @@
+{
+  "id": "company-zoom",
+  "name": "Zoom",
+  "aliases": [
+    "زوم",
+    "زووم",
+    "zoom"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+  "notes": {
+    "en": "Use the privacy statement to find request options for your region and account.",
+    "ar": "راجع بيان الخصوصية للعثور على خيارات الطلب المناسبة لمنطقتك وحسابك."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+      "method": "instructions"
+    }
+  ]
+}

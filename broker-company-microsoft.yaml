@@ -1,0 +1,30 @@
+{
+  "id": "company-microsoft",
+  "name": "Microsoft · Account Privacy",
+  "aliases": [
+    "مايكروسوفت",
+    "مايكروسوف",
+    "ميكروسوفت",
+    "مایکروسافت",
+    "microsoft",
+    "outlook",
+    "xbox"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.microsoft.com/en-us/accounts-billing/security/view-your-data-on-the-privacy-dashboard",
+  "notes": {
+    "en": "Use Microsoft’s privacy dashboard to view or clear certain account activity. Work and school accounts may have separate controls.",
+    "ar": "استخدم لوحة خصوصية Microsoft لعرض بعض نشاط الحساب أو مسحه. حسابات العمل والمدرسة قد تخضع لإعدادات منفصلة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://account.microsoft.com/privacy",
+      "method": "instructions"
+    }
+  ]
+}

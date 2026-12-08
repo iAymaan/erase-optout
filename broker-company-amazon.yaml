@@ -1,0 +1,26 @@
+{
+  "id": "company-amazon",
+  "name": "Amazon · Account Privacy",
+  "aliases": [
+    "امازون",
+    "أمازون",
+    "amazon"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://digprjsurvey.amazon.com/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+  "notes": {
+    "en": "Start with the Amazon.com privacy notice and its linked options. Use the correct marketplace before making a request.",
+    "ar": "ابدأ بإشعار خصوصية Amazon.com وخياراته المرتبطة. استخدم متجر البلد الصحيح قبل تقديم الطلب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://digprjsurvey.amazon.com/csad/help/node/GX7NJQ4ZB8MHFRNJ",
+      "method": "instructions"
+    }
+  ]
+}

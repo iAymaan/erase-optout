@@ -1,0 +1,27 @@
+{
+  "id": "company-tesla",
+  "name": "Tesla",
+  "aliases": [
+    "tesla",
+    "تسلا",
+    "ايلون ماسك",
+    "elon musk"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://www.tesla.com/support/privacy",
+  "notes": {
+    "en": "Tesla explains how to request a copy of data tied to your Tesla account. Availability and included data vary.",
+    "ar": "تشرح Tesla طريقة طلب نسخة من البيانات المرتبطة بحسابك، وقد تختلف الإتاحة والبيانات المشمولة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.tesla.com/support/privacy",
+      "method": "instructions"
+    }
+  ]
+}

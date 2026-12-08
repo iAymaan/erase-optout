@@ -1,0 +1,26 @@
+{
+  "id": "company-paypal",
+  "name": "PayPal",
+  "aliases": [
+    "باي بال",
+    "بيبال",
+    "paypal"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://securepayments.paypal.com/us/cshelp/article/how-can-i-access-my-personal-data-help366",
+  "notes": {
+    "en": "This U.S. help article shows how to access personal data; check your local PayPal site for applicable options.",
+    "ar": "يشرح دليل الولايات المتحدة طريقة الوصول لبياناتك؛ راجع موقع PayPal المحلي لمعرفة الخيارات المنطبقة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://securepayments.paypal.com/us/cshelp/article/how-can-i-access-my-personal-data-help366",
+      "method": "instructions"
+    }
+  ]
+}

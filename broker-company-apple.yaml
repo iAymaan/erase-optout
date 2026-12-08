@@ -1,0 +1,29 @@
+{
+  "id": "company-apple",
+  "name": "Apple · Data & Privacy",
+  "aliases": [
+    "ابل",
+    "آبل",
+    "أبل",
+    "apple",
+    "icloud",
+    "ايفون"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-08",
+  "source": "https://support.apple.com/en-ie/102283",
+  "notes": {
+    "en": "Apple lets eligible users request a copy of account data and manage other options. Downloading data and deleting the account are different actions.",
+    "ar": "تتيح Apple طلب نسخة من بيانات الحساب وخيارات أخرى حسب الأهلية. تنزيل البيانات غير حذف الحساب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://privacy.apple.com/",
+      "method": "instructions"
+    }
+  ]
+}
