@@ -69,3 +69,7 @@ MIT. See `LICENSE`.
 ---
 
 **بالعربي:** Erase يجيب لك روابط جهات الخصوصية اللي تم التحقق منها، ويشرح الفرق بين طلب الحذف وإيقاف البيع وإخفاء الإدراج. تراجع الطلب وتفتحه بنفسك في الموقع الرسمي. سجل المتابعة محلي وتقدر تصدّره متى احتجت، والأداة ما ترسلش بياناتك لأي جهة.
+
+### Checking what a provider holds
+
+The browser front page links to two official, manual data-access workflows (ZoomInfo and People Data Labs). Erase does not run a scan, check for matches, collect identifiers or submit forms. Separately, the catalog can show privacy routes, and the local tracker can record planned actions. If a company is missing, suggest only the company name or its public privacy link, never a personal record.

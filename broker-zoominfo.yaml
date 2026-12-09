@@ -1,0 +1,26 @@
+{
+  "id": "zoominfo",
+  "name": "ZoomInfo",
+  "category": "marketing",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.zoominfo.com/trust-center/your-privacy",
+  "notes": {
+    "en": "Request removal of a personal profile, or use the separate access option to ask what ZoomInfo holds after identity verification. A personal profile request does not remove a company’s data.",
+    "ar": "اطلب إزالة ملفك الشخصي، أو استخدم خيار الاطلاع المنفصل لمعرفة البيانات التي تحتفظ بها الشركة بعد التحقق من الهوية. إزالة ملفك لا تزيل بيانات الشركة التي تعمل بها."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://www.zoominfo.com/trust-center/your-privacy",
+      "method": "instructions"
+    },
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.zoominfo.com/trust-center/your-privacy",
+      "method": "instructions"
+    }
+  ]
+}

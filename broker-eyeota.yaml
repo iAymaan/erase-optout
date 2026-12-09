@@ -1,0 +1,28 @@
+{
+  "id": "eyeota",
+  "name": "Eyeota",
+  "category": "marketing",
+  "regions": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.eyeota.com/how-to-opt-out",
+  "notes": {
+    "en": "The first-party guide lists browser and identifier-specific opt-out choices. Data deletion is a separate request in Eyeota’s data subject form; applicable rights vary.",
+    "ar": "يوضح الدليل الرسمي خيارات الإيقاف للمتصفح أو لمعرّف محدد. حذف البيانات طلب منفصل في نموذج حقوق الأفراد، وتختلف الأهلية حسب الموقع."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://www.eyeota.com/how-to-opt-out",
+      "method": "instructions"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://www.eyeota.com/data-subject-request-form",
+      "method": "form"
+    }
+  ]
+}

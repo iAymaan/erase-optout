@@ -33,6 +33,18 @@
   </section>
   <p class="demo-note" data-t="demo">Browser demo: no live request sending. Do not enter personal information or use real records to test it.</p>
 
+  <section class="review-start" aria-labelledby="review-start-title">
+    <h2 id="review-start-title" data-t="checkTitle">Check where you might appear</h2>
+    <p class="muted" data-t="checkIntro">Start with official data-access options. Erase does not look up your identity or tell you where you appear.</p>
+    <div class="review-options">
+      <article class="card"><h3>ZoomInfo</h3><p data-t="zoomAccess">Ask for a copy of data held about you. ZoomInfo verifies your identity. Open its privacy page and choose the access option, not removal.</p>
+        <a class="button primary" href="https://www.zoominfo.com/trust-center/your-privacy" target="_blank" rel="noopener noreferrer" data-t="officialOptions">Open official privacy options</a></article>
+      <article class="card"><h3>People Data Labs</h3><p data-t="pdlAccess">Open the Privacy Center and review its data-access request and eligibility. Access and opting out are separate.</p>
+        <a class="button primary" href="https://privacy.peopledatalabs.com/" target="_blank" rel="noopener noreferrer" data-t="officialOptions">Open official privacy options</a></article>
+    </div>
+    <p class="muted" data-t="checkLimit">No identity details are entered or sent here. Review the provider’s requirements before you share anything. A lack of results is not proof that no data exists.</p>
+  </section>
+
   <section class="dashboard" aria-label="Dashboard" id="dashboard">
     <div class="stat"><strong id="tracked">0</strong><span data-t="tracked">Tracked actions</span></div>
     <div class="stat"><strong id="pending">0</strong><span data-t="pending">Submitted / verifying</span></div>
@@ -47,8 +59,9 @@
   <section id="catalog" aria-labelledby="catalog-title">
     <h2 id="catalog-title" data-t="catalog">Privacy directory</h2>
     <p class="muted" data-t="catalogIntro">Choose your goal, then check the broker’s official instructions and eligibility rules before sharing anything.</p>
+    <p class="muted" id="search-scope" data-t="searchScope">Search this directory only. Enter a company name, not your name, email or phone.</p>
     <div class="filters">
-      <label><span data-t="search">Search by name</span><input type="search" id="query" maxlength="100" autocomplete="off" data-ph="searchPlaceholder" placeholder="Broker name"></label>
+      <label><span data-t="search">Search by name</span><input type="search" id="query" aria-describedby="search-scope" maxlength="100" autocomplete="off" data-ph="searchPlaceholder" placeholder="Broker name"></label>
       <label><span data-t="region">Region</span><select id="region"></select></label>
       <label><span data-t="category">Category</span><select id="category"></select></label>
       <label><span data-t="goal">Goal</span><select id="goal"></select></label>

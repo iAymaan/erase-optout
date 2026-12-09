@@ -1,0 +1,26 @@
+{
+  "id": "dun-and-bradstreet",
+  "name": "Dun & Bradstreet",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.dnb.com/en-us/why-dnb/data-transparency/personal-data.html",
+  "notes": {
+    "en": "Use the U.S. data transparency page for sale opt-out or deletion where eligible. Data sale is separate from commercial emails and online advertising preferences.",
+    "ar": "استخدم صفحة الشفافية الأمريكية لوقف البيع أو طلب الحذف عند انطباق الشروط. وقف البيع منفصل عن رسائل التسويق وتفضيلات الإعلانات."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://www.dnb.com/en-us/why-dnb/data-transparency/personal-data.html",
+      "method": "instructions"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://www.dnb.com/en-us/why-dnb/data-transparency/personal-data.html",
+      "method": "instructions"
+    }
+  ]
+}

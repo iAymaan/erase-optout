@@ -9,6 +9,8 @@
       private:"No account or personal details collected",official:"Verified links only",manual:"Nothing is sent automatically",
       demo:"Browser demo: no live request sending. Do not enter personal information or use real records to test it.",tracked:"Tracked actions",pending:"Submitted / verifying",due:"Follow-ups due",catalog:"Privacy directory",tracker:"My tracker",
       catalogIntro:"Search this verified directory of tech services, caller ID apps and data brokers. It does not search the internet or find personal records.",
+      checkTitle:"Check where you might appear",checkIntro:"Start with official data-access options. Erase does not look up your identity or tell you where you appear.",zoomAccess:"Ask for a copy of data held about you. ZoomInfo verifies your identity. On its privacy page, choose the access option, not removal.",pdlAccess:"Open the Privacy Center and review its data-access request and eligibility. Access and opting out are separate.",officialOptions:"Open official privacy options",checkLimit:"No identity details are entered or sent here. Review the provider’s requirements before you share anything. A lack of results is not proof that no data exists.",
+      searchScope:"Search this directory only. Enter a company name, not your name, email or phone.",hiddenByFilters:"That company is in the directory, but your filters hide it.",suggest:"Suggest a company on GitHub",suggestHint:"Share only the company name or its official privacy link. GitHub issues are public; never post personal data.",
       search:"Search by name",searchPlaceholder:"e.g. OpenAI, Facebook, Apple",region:"Region",category:"Category",goal:"Goal",any:"All",filterStatus:"Filter status",
       trackerIntro:"Your labels and follow-up dates are saved in this browser only. A submission or reply is not proof that your information was deleted.",
       calendar:"Export calendar",export:"Export tracker",import:"Import tracker",clear:"Clear tracker",know:"Know what you’re asking for",
@@ -42,6 +44,8 @@
       private:"لا حساب ولا جمع لبياناتك الشخصية",official:"روابط متحقّق منها",manual:"لا إرسال تلقائي",
       demo:"نسخة المتصفح للتجربة: لا ترسل أي طلب. لا تدخل معلومات شخصية أو تستخدم سجلات حقيقية للاختبار.",tracked:"إجراءات مسجّلة",pending:"أُرسل أو قيد التحقق",due:"متابعات مستحقة",catalog:"دليل الجهات",tracker:"سجل المتابعة",
       catalogIntro:"ابحث في دليل شركات التقنية وتطبيقات كشف المتصل ووسطاء البيانات. البحث هنا لا يشمل الإنترنت ولا يبحث عن أي سجلات شخصية.",
+      checkTitle:"افحص ظهورك",checkIntro:"ابدأ من الخيارات الرسمية للاطّلاع على بياناتك. Erase لا يبحث عن هويتك ولا يحدد أين تظهر بياناتك.",zoomAccess:"اطلب نسخة من بياناتك لدى ZoomInfo بعد التحقق من هويتك. اختر الاطّلاع على البيانات في صفحة الخصوصية، وليس الإزالة.",pdlAccess:"افتح مركز الخصوصية وراجع شروط طلب الاطّلاع على بياناتك. الاطّلاع ووقف بيع البيانات طلبان مختلفان.",officialOptions:"افتح خيارات الخصوصية الرسمية",checkLimit:"لا تُدخل أي بيانات شخصية هنا ولا تُرسل الأداة أي بيانات عنك. راجع ما تطلبه الجهة قبل مشاركة أي معلومات. عدم ظهور نتيجة لا يثبت عدم وجود بيانات.",
+      searchScope:"البحث داخل هذا الدليل فقط. اكتب اسم الشركة، وليس اسمك أو بريدك أو رقم هاتفك.",hiddenByFilters:"الشركة موجودة في الدليل، لكن الفلاتر الحالية تخفيها.",suggest:"اقترح إضافة شركة على GitHub",suggestHint:"اكتب اسم الشركة أو رابط الخصوصية الرسمي فقط. الاقتراحات علنية؛ لا تكتب أي بيانات شخصية.",
       search:"ابحث بالاسم",searchPlaceholder:"مثال: أوبن إيه آي، فيسبوك، آبل",region:"المنطقة",category:"الفئة",goal:"نوع الطلب",any:"الكل",filterStatus:"فرز حسب الحالة",
       trackerIntro:"يُحفظ ما تسجّله من حالات ومواعيد في هذا المتصفح فقط. إرسال الطلب أو تلقّي الرد لا يثبت حذف بياناتك.",
       calendar:"تصدير إلى التقويم",export:"تصدير السجل",import:"استيراد سجل",clear:"مسح السجل",know:"الفرق بين أنواع الطلبات",
@@ -139,10 +143,14 @@
     const cards=$("cards");cards.replaceChildren();
     if(!filtered.length){
       const empty=el("div","","empty");
-      empty.append(el("p",t(rows.length?"nothing":"missing")));
+      const hiddenByFilters=rows.length&&C.filter(rows,$("query").value,"","","").length;
+      empty.append(el("p",t(rows.length?(hiddenByFilters?"hiddenByFilters":"nothing"):"missing")));
       if(rows.length){
         if(["region","category","goal"].some(id=>$(id).value))empty.append(button(t("clearFilters"),()=>{for(const id of ["region","category","goal"])$(id).value="";renderCatalog();}));
-        empty.append(link(t("officialRegistry"),"https://cppa.ca.gov/data_broker_registry/","button"));
+        if(!hiddenByFilters){
+          empty.append(link(t("officialRegistry"),"https://cppa.ca.gov/data_broker_registry/","button"));
+          empty.append(el("p",t("suggestHint")),link(t("suggest"),"https://github.com/iAymaan/erase-optout/issues","button"));
+        }
       }
       cards.append(empty);return;
     }

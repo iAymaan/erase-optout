@@ -1,0 +1,21 @@
+{
+  "id": "lusha",
+  "name": "Lusha",
+  "category": "marketing",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.lusha.com/legal/privacy-notice/",
+  "notes": {
+    "en": "For contacts in Lusha’s business database, the privacy notice links to its opt-out; Lusha says it keeps a suppression record to honor the choice. This is separate from cookie settings.",
+    "ar": "تربط سياسة الخصوصية بخيار الاعتراض لجهات الاتصال في قاعدة بيانات الأعمال. تقول Lusha إنها تحتفظ بسجل منع لاحترام اختيارك، وهذا منفصل عن إعدادات ملفات تعريف الارتباط."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.lusha.com/legal/privacy-notice/",
+      "method": "instructions"
+    }
+  ]
+}

@@ -1,6 +1,27 @@
 /* Generated public routes. No personal records. */
 window.PRIVACY_BROKERS = [
   {
+    "id": "acxiom-uk",
+    "name": "Acxiom UK",
+    "category": "marketing",
+    "regions": [
+      "UK"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.acxiom.co.uk/privacy/",
+    "notes": {
+      "en": "UK privacy policy for Acxiom’s consumer data products, with instructions for exercising data protection rights. Not the U.S. consumer portal.",
+      "ar": "سياسة الخصوصية البريطانية لمنتجات بيانات المستهلك لدى Acxiom، وفيها تعليمات ممارسة حقوق حماية البيانات. ليست بوابة المستهلك الأمريكية."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.acxiom.co.uk/privacy/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "apollo",
     "name": "Apollo.io",
     "category": "marketing",
@@ -311,6 +332,29 @@ window.PRIVACY_BROKERS = [
       {
         "kind": "privacy-guide",
         "url": "https://web.whoscall.com/en/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "cognism",
+    "name": "Cognism",
+    "category": "marketing",
+    "regions": [
+      "US",
+      "EU",
+      "UK"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.cognism.com/en/privacy-policy",
+    "notes": {
+      "en": "The official policy describes removal from the Cognism Platform and links to its Privacy Centre. Identity verification may apply; this is not a request to Cognism customers that hold their own records.",
+      "ar": "تشرح السياسة الرسمية إزالة البيانات من منصة Cognism وتربط بمركز الخصوصية. قد يلزم التحقق من الهوية، ولا يشمل الطلب سجلات عملاء Cognism المستقلة."
+    },
+    "actions": [
+      {
+        "kind": "deletion",
+        "url": "https://www.cognism.com/en/privacy-policy",
         "method": "instructions"
       }
     ]
@@ -1070,6 +1114,79 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "criteo",
+    "name": "Criteo",
+    "category": "marketing",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.criteo.com/privacy/your-rights/",
+    "notes": {
+      "en": "Official guide to privacy rights for Criteo services. Use the steps that apply to your location and device; advertising choices do not prove that personal data was deleted.",
+      "ar": "دليل رسمي لحقوق الخصوصية لخدمات Criteo. اتبع الخطوات المناسبة لموقعك وجهازك؛ تفضيلات الإعلانات لا تثبت حذف البيانات الشخصية."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.criteo.com/privacy/your-rights/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "data-axle",
+    "name": "Data Axle",
+    "category": "marketing",
+    "regions": [
+      "US"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.data-axle.com/privacy-rights-request/",
+    "notes": {
+      "en": "Consumer form for opting out of sale or sharing and requesting deletion of eligible information. Use the consumer form for your own data.",
+      "ar": "نموذج للمستهلك لوقف البيع أو المشاركة وطلب حذف البيانات المؤهلة. استخدمه لبياناتك أنت."
+    },
+    "actions": [
+      {
+        "kind": "sale-optout",
+        "url": "https://www.data-axle.com/privacy-rights-request/",
+        "method": "form"
+      },
+      {
+        "kind": "deletion",
+        "url": "https://www.data-axle.com/privacy-rights-request/",
+        "method": "form"
+      }
+    ]
+  },
+  {
+    "id": "dun-and-bradstreet",
+    "name": "Dun & Bradstreet",
+    "category": "marketing",
+    "regions": [
+      "US"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.dnb.com/en-us/why-dnb/data-transparency/personal-data.html",
+    "notes": {
+      "en": "Use the U.S. data transparency page for sale opt-out or deletion where eligible. Data sale is separate from commercial emails and online advertising preferences.",
+      "ar": "استخدم صفحة الشفافية الأمريكية لوقف البيع أو طلب الحذف عند انطباق الشروط. وقف البيع منفصل عن رسائل التسويق وتفضيلات الإعلانات."
+    },
+    "actions": [
+      {
+        "kind": "sale-optout",
+        "url": "https://www.dnb.com/en-us/why-dnb/data-transparency/personal-data.html",
+        "method": "instructions"
+      },
+      {
+        "kind": "deletion",
+        "url": "https://www.dnb.com/en-us/why-dnb/data-transparency/personal-data.html",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "epsilon",
     "name": "Epsilon",
     "category": "marketing",
@@ -1118,6 +1235,34 @@ window.PRIVACY_BROKERS = [
         "kind": "sale-optout",
         "url": "https://www.experian.com/privacy/us-consumer-data-privacy-policy",
         "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "eyeota",
+    "name": "Eyeota",
+    "category": "marketing",
+    "regions": [
+      "US",
+      "EU",
+      "UK"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.eyeota.com/how-to-opt-out",
+    "notes": {
+      "en": "The first-party guide lists browser and identifier-specific opt-out choices. Data deletion is a separate request in Eyeota’s data subject form; applicable rights vary.",
+      "ar": "يوضح الدليل الرسمي خيارات الإيقاف للمتصفح أو لمعرّف محدد. حذف البيانات طلب منفصل في نموذج حقوق الأفراد، وتختلف الأهلية حسب الموقع."
+    },
+    "actions": [
+      {
+        "kind": "sale-optout",
+        "url": "https://www.eyeota.com/how-to-opt-out",
+        "method": "instructions"
+      },
+      {
+        "kind": "deletion",
+        "url": "https://www.eyeota.com/data-subject-request-form",
+        "method": "form"
       }
     ]
   },
@@ -1199,6 +1344,82 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "lotame",
+    "name": "Lotame",
+    "category": "marketing",
+    "regions": [
+      "US",
+      "EU",
+      "UK"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.lotame.com/privacy/information-privacy-choices-services/",
+    "notes": {
+      "en": "The rights page distinguishes browser-level choices and requests for a specific identifier. Lotame says profile deletion can retain an identifier to prevent new collection; it does not delete its customers’ independent records.",
+      "ar": "تفرّق صفحة الحقوق بين خيار يخص المتصفح وطلب يخص معرّفًا معيّنًا. تقول Lotame إنها قد تحتفظ بمعرّف بعد حذف الملف لمنع جمعه مجددًا؛ ولا تحذف سجلات عملائها المستقلة."
+    },
+    "actions": [
+      {
+        "kind": "sale-optout",
+        "url": "https://www.lotame.com/privacy/information-privacy-choices-services/",
+        "method": "instructions"
+      },
+      {
+        "kind": "deletion",
+        "url": "https://www.lotame.com/privacy/information-privacy-choices-services/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "lusha",
+    "name": "Lusha",
+    "category": "marketing",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.lusha.com/legal/privacy-notice/",
+    "notes": {
+      "en": "For contacts in Lusha’s business database, the privacy notice links to its opt-out; Lusha says it keeps a suppression record to honor the choice. This is separate from cookie settings.",
+      "ar": "تربط سياسة الخصوصية بخيار الاعتراض لجهات الاتصال في قاعدة بيانات الأعمال. تقول Lusha إنها تحتفظ بسجل منع لاحترام اختيارك، وهذا منفصل عن إعدادات ملفات تعريف الارتباط."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.lusha.com/legal/privacy-notice/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "people-data-labs",
+    "name": "People Data Labs",
+    "category": "marketing",
+    "regions": [
+      "US",
+      "GLOBAL"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.peopledatalabs.com/do-not-sell-or-share",
+    "notes": {
+      "en": "The U.S. opt-out form is not a deletion request. Use the privacy center for other jurisdictions, access, or deletion. The provider states that it retains details needed to honor the opt-out.",
+      "ar": "نموذج وقف البيع أو المشاركة مخصص للولايات المتحدة وليس طلبًا للحذف. استخدم مركز الخصوصية للحذف أو الاطلاع أو الطلبات من خارج الولايات المتحدة. تذكر الشركة أنها تحتفظ بما يلزم لاحترام طلب الإيقاف."
+    },
+    "actions": [
+      {
+        "kind": "sale-optout",
+        "url": "https://www.peopledatalabs.com/do-not-sell-or-share",
+        "method": "form"
+      },
+      {
+        "kind": "deletion",
+        "url": "https://privacy.peopledatalabs.com/",
+        "method": "portal"
+      }
+    ]
+  },
+  {
     "id": "peopleconnect",
     "name": "PeopleConnect · Suppression Center",
     "category": "people-search",
@@ -1245,6 +1466,32 @@ window.PRIVACY_BROKERS = [
       {
         "kind": "deletion",
         "url": "https://www.transunion.com/consumer-privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "zoominfo",
+    "name": "ZoomInfo",
+    "category": "marketing",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-09",
+    "source": "https://www.zoominfo.com/trust-center/your-privacy",
+    "notes": {
+      "en": "Request removal of a personal profile, or use the separate access option to ask what ZoomInfo holds after identity verification. A personal profile request does not remove a company’s data.",
+      "ar": "اطلب إزالة ملفك الشخصي، أو استخدم خيار الاطلاع المنفصل لمعرفة البيانات التي تحتفظ بها الشركة بعد التحقق من الهوية. إزالة ملفك لا تزيل بيانات الشركة التي تعمل بها."
+    },
+    "actions": [
+      {
+        "kind": "deletion",
+        "url": "https://www.zoominfo.com/trust-center/your-privacy",
+        "method": "instructions"
+      },
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.zoominfo.com/trust-center/your-privacy",
         "method": "instructions"
       }
     ]

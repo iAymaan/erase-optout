@@ -16,3 +16,16 @@ dialog{color:var(--fg);max-width:min(36rem,calc(100% - 1.5rem));max-height:calc(
 .directory-group{grid-column:1/-1;margin:.5rem 0 0;font-size:1.15rem}.empty .button{margin:.3rem}.card a.button,.empty a.button{text-decoration:none;display:inline-block}
 
 .tracking-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1rem;margin:1rem 0 1.5rem}.tracking-panel p{margin:.45rem 0}.browser-guides{margin:.6rem 0 0;padding-inline-start:1.3rem}.browser-guides a{color:var(--ring)}
+
+/* Neutral canvas and a privacy-blue action, with comfortable RTL/LTR spacing. */
+:root{--fg:#172033;--muted:#4c566b;--deep:#173c83;--accent:#d4e1ff;--paper:#f5f5f7;--line:#d6dce7;--soft:#ebf1fc;--ring:#1956bb;--r:1.25rem}
+.top{background:var(--white)}.hero{background:#fff;color:var(--fg);border:1px solid var(--line);margin-block:1.5rem 1rem}
+.hero p{color:var(--muted)}.hero .eyebrow,.source{color:var(--deep)}.benefits li{background:var(--soft);border-color:var(--line);color:var(--deep)}
+.chip{color:var(--deep)}.lang,.button,.icon-button,.tabs button{border-color:#a8b4ca}.button.primary{color:#fff}
+.review-start{margin:1.65rem 0;padding:clamp(1rem,3vw,1.65rem);border-radius:var(--r);border:1px solid var(--line);background:white}
+.review-start h2{margin-block:0 .35rem}.review-start p{margin:.4rem 0 .8rem}.review-start p:last-child{margin-block:1rem 0}
+.review-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.review-options .card{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;background:var(--paper)}
+.review-options .card h3{margin:0}.review-options .card p{margin:0 0 .5rem}.review-options .button{margin-block-start:auto;text-align:center}
+#search-scope{font-size:.9rem}.empty{background:#fff;border-radius:var(--r)}
+@media(max-width:39rem){.review-options{grid-template-columns:1fr}.review-start{margin-block:1.1rem}}

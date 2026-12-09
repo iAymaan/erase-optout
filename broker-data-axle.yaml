@@ -1,0 +1,26 @@
+{
+  "id": "data-axle",
+  "name": "Data Axle",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.data-axle.com/privacy-rights-request/",
+  "notes": {
+    "en": "Consumer form for opting out of sale or sharing and requesting deletion of eligible information. Use the consumer form for your own data.",
+    "ar": "نموذج للمستهلك لوقف البيع أو المشاركة وطلب حذف البيانات المؤهلة. استخدمه لبياناتك أنت."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://www.data-axle.com/privacy-rights-request/",
+      "method": "form"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://www.data-axle.com/privacy-rights-request/",
+      "method": "form"
+    }
+  ]
+}

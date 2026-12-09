@@ -84,3 +84,29 @@ test("lookup-only state registry never becomes a request; DROP can be tracked",a
     assert.ok(!by("track-action").hidden&&!by("track-action").disabled);
   }finally{dom.window.close();}
 });
+
+test("data access handoffs carry no input; catalog distinguishes absent providers from hidden ones",async()=>{
+  const {w,dom,errors}=await boot();
+  const by=id=>w.document.getElementById(id);
+  try{
+    const start=w.document.querySelector(".review-start");
+    assert.equal(start.querySelectorAll("input,form").length,0);
+    assert.deepEqual([...start.querySelectorAll("a")].map(a=>[a.hostname,a.search,a.rel]),[
+      ["www.zoominfo.com","","noopener noreferrer"],["privacy.peopledatalabs.com","","noopener noreferrer"]]);
+    const query=s=>{by("query").value=s;by("query").dispatchEvent(new w.Event("input",{bubbles:true}));};
+    query("Epsilon");
+    assert.equal(by("cards").querySelectorAll(".card").length,1);
+    change(w,by("category"),"caller-id");
+    assert.match(by("cards").textContent,/filters hide/);
+    by("cards").querySelector("button").click();
+    assert.equal(by("cards").querySelectorAll(".card").length,1);
+    query("No Such Provider Example");
+    assert.equal(by("cards").querySelectorAll(".card").length,0);
+    assert.ok([...by("cards").querySelectorAll("a")].every(a=>!a.search));
+    assert.match(by("cards").textContent,/never post personal data/);
+    by("language").click();
+    assert.match(start.textContent,/افحص ظهورك/);
+    assert.match(by("cards").textContent,/الاقتراحات علنية/);
+    assert.equal(errors.length,0);
+  }finally{dom.window.close();}
+});

@@ -1,0 +1,21 @@
+{
+  "id": "acxiom-uk",
+  "name": "Acxiom UK",
+  "category": "marketing",
+  "regions": [
+    "UK"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.acxiom.co.uk/privacy/",
+  "notes": {
+    "en": "UK privacy policy for Acxiom’s consumer data products, with instructions for exercising data protection rights. Not the U.S. consumer portal.",
+    "ar": "سياسة الخصوصية البريطانية لمنتجات بيانات المستهلك لدى Acxiom، وفيها تعليمات ممارسة حقوق حماية البيانات. ليست بوابة المستهلك الأمريكية."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.acxiom.co.uk/privacy/",
+      "method": "instructions"
+    }
+  ]
+}

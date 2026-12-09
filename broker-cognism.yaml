@@ -1,0 +1,23 @@
+{
+  "id": "cognism",
+  "name": "Cognism",
+  "category": "marketing",
+  "regions": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.cognism.com/en/privacy-policy",
+  "notes": {
+    "en": "The official policy describes removal from the Cognism Platform and links to its Privacy Centre. Identity verification may apply; this is not a request to Cognism customers that hold their own records.",
+    "ar": "تشرح السياسة الرسمية إزالة البيانات من منصة Cognism وتربط بمركز الخصوصية. قد يلزم التحقق من الهوية، ولا يشمل الطلب سجلات عملاء Cognism المستقلة."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://www.cognism.com/en/privacy-policy",
+      "method": "instructions"
+    }
+  ]
+}

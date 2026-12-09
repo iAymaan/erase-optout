@@ -1,0 +1,21 @@
+{
+  "id": "criteo",
+  "name": "Criteo",
+  "category": "marketing",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.criteo.com/privacy/your-rights/",
+  "notes": {
+    "en": "Official guide to privacy rights for Criteo services. Use the steps that apply to your location and device; advertising choices do not prove that personal data was deleted.",
+    "ar": "دليل رسمي لحقوق الخصوصية لخدمات Criteo. اتبع الخطوات المناسبة لموقعك وجهازك؛ تفضيلات الإعلانات لا تثبت حذف البيانات الشخصية."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.criteo.com/privacy/your-rights/",
+      "method": "instructions"
+    }
+  ]
+}

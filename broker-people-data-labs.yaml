@@ -1,0 +1,27 @@
+{
+  "id": "people-data-labs",
+  "name": "People Data Labs",
+  "category": "marketing",
+  "regions": [
+    "US",
+    "GLOBAL"
+  ],
+  "verified": "2026-12-09",
+  "source": "https://www.peopledatalabs.com/do-not-sell-or-share",
+  "notes": {
+    "en": "The U.S. opt-out form is not a deletion request. Use the privacy center for other jurisdictions, access, or deletion. The provider states that it retains details needed to honor the opt-out.",
+    "ar": "نموذج وقف البيع أو المشاركة مخصص للولايات المتحدة وليس طلبًا للحذف. استخدم مركز الخصوصية للحذف أو الاطلاع أو الطلبات من خارج الولايات المتحدة. تذكر الشركة أنها تحتفظ بما يلزم لاحترام طلب الإيقاف."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://www.peopledatalabs.com/do-not-sell-or-share",
+      "method": "form"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://privacy.peopledatalabs.com/",
+      "method": "portal"
+    }
+  ]
+}
