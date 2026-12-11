@@ -360,6 +360,27 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "collective-data-solutions",
+    "name": "Collective Data Solutions",
+    "category": "marketing",
+    "regions": [
+      "US"
+    ],
+    "verified": "2026-12-12",
+    "source": "https://www.collectivedata.io/website-visitor-privacy-policy/",
+    "notes": {
+      "en": "The official Collective form offers a combined deletion and opt-out option for data the company can match. An advertising ID matches a specific device; use only identifiers you control and only on the official site. This does not apply to every service operated by Kochava.",
+      "ar": "يوفر نموذج Collective الرسمي خيارًا يجمع بين طلب الحذف وإيقاف استخدام البيانات التي تستطيع الشركة مطابقتها. معرّف الإعلانات يخص جهازًا بعينه؛ استخدم فقط المعرّفات الخاصة بك وعلى الموقع الرسمي. لا يشمل الطلب كل خدمات Kochava."
+    },
+    "actions": [
+      {
+        "kind": "deletion",
+        "url": "https://www.collectivedata.io/opt-out-do-not-sell-request-process/",
+        "method": "form"
+      }
+    ]
+  },
+  {
     "id": "company-adobe",
     "name": "Adobe",
     "aliases": [
@@ -1549,6 +1570,32 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "inmar-brand-solutions",
+    "name": "Inmar Brand Solutions",
+    "category": "marketing",
+    "regions": [
+      "US"
+    ],
+    "verified": "2026-12-12",
+    "source": "https://www.inmar.com/about/privacy-policy/inmar-brand-solutions",
+    "notes": {
+      "en": "The privacy notice for Inmar Brand Solutions is separate from Inmar’s corporate website policy. Eligible U.S. residents can use the linked form to request deletion and consult the notice for sale or sharing opt-outs. Rights vary by state; identity verification may be required.",
+      "ar": "سياسة خصوصية Inmar Brand Solutions منفصلة عن سياسة موقع Inmar الرئيسي. يمكن للمقيمين المؤهلين في الولايات المتحدة طلب الحذف عبر النموذج ومراجعة السياسة لمعرفة خيارات منع بيع البيانات أو مشاركتها. تختلف الحقوق حسب الولاية وقد يلزم التحقق من الهوية."
+    },
+    "actions": [
+      {
+        "kind": "deletion",
+        "url": "https://inmar.bigidprivacy.cloud/consumer/",
+        "method": "form"
+      },
+      {
+        "kind": "sale-optout",
+        "url": "https://www.inmar.com/about/privacy-policy/inmar-brand-solutions",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "lexisnexis-risk",
     "name": "LexisNexis Risk Solutions",
     "category": "risk",
@@ -1723,6 +1770,32 @@ window.PRIVACY_BROKERS = [
           "en": "Check the portal for the sites and results it supports. Confirm the match yourself before taking action.",
           "ar": "راجع المواقع والنتائج التي تغطيها البوابة، وتأكد بنفسك من تطابق النتيجة قبل أي إجراء."
         }
+      }
+    ]
+  },
+  {
+    "id": "throtle",
+    "name": "Throtle",
+    "category": "marketing",
+    "regions": [
+      "US"
+    ],
+    "verified": "2026-12-12",
+    "source": "https://www.throtle.io/privacy",
+    "notes": {
+      "en": "Sections XXIV onward distinguish browser or device advertising opt-outs, offline privacy requests, and deletion rights. A browser-cookie opt-out is specific to that browser and is not a deletion request. Check which options apply in your state.",
+      "ar": "توضح سياسة الخصوصية بدءًا من القسم XXIV الفرق بين إيقاف الإعلانات المخصصة في المتصفح أو على الجهاز، وطلبات الخصوصية للبيانات التي لا تعتمد على التصفح، وحق طلب الحذف. إيقاف التتبع بملف تعريف ارتباط يخص ذلك المتصفح ولا يحذف البيانات. راجع الخيارات المتاحة في ولايتك."
+    },
+    "actions": [
+      {
+        "kind": "sale-optout",
+        "url": "https://www.throtle.io/privacy",
+        "method": "instructions"
+      },
+      {
+        "kind": "deletion",
+        "url": "https://www.throtle.io/privacy",
+        "method": "instructions"
       }
     ]
   },

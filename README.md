@@ -18,6 +18,10 @@ The browser page reads the GPC signal locally and links to official browser sett
 
 Tech platforms and their services appear in a separate section. Caller ID services have their own section: public-number unlisting, account closure guidance, and personal-data deletion are different actions. Erase never asks for your phone number. These are verified company privacy resources, not data-broker labels. Search matches names in English and common Arabic aliases. The site does not search the open web or the companies’ records. Account exports, training opt-outs and account deletion are not interchangeable.
 
+## U.S. broker privacy routes
+
+The U.S. directory includes Collective Data Solutions, Inmar Brand Solutions, and Throtle. The entries distinguish deletion from opting out of sale or advertising and note where eligibility depends on state, service, or device. Links go to official instructions or forms; no request is sent by Erase.
+
 ## UAE privacy routes and follow-up queue
 
 Choose **United Arab Emirates** in the region filter (or run `python -m erase list --region AE`) to see guides documented for customers in the UAE. Coverage includes delivery and mobility services, marketplaces, and telecom. These are company privacy guides, not data broker records; opening one does not submit a request or establish eligibility.

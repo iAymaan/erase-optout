@@ -152,3 +152,31 @@ test("due view prioritizes older active dates and omits closed or future actions
     assert.equal(errors.length,0);
   }finally{dom.window.close();}
 });
+
+test("new US broker routes are discoverable and direct users to documented destinations",async()=>{
+  const {w,dom,errors}=await boot();
+  const by=id=>w.document.getElementById(id);
+  try{
+    change(w,by("region"),"US");
+    for(const [name,actionIndex,url,count] of [
+      ["Collective Data Solutions",0,"https://www.collectivedata.io/opt-out-do-not-sell-request-process/",1],
+      ["Inmar Brand Solutions",0,"https://inmar.bigidprivacy.cloud/consumer/",2],
+      ["Throtle",0,"https://www.throtle.io/privacy",2],
+    ]){
+      const q=by("query");
+      q.value=name;
+      q.dispatchEvent(new w.Event("input",{bubbles:true}));
+      const cards=by("cards").querySelectorAll(".card");
+      assert.equal(cards.length,1);
+      const actions=cards[0].querySelectorAll(".actions button");
+      assert.equal(actions.length,count);
+      actions[actionIndex].click();
+      assert.equal(by("open-portal").getAttribute("href"),null);
+      by("review-consent").click();
+      assert.equal(by("open-portal").href,url);
+      by("close-dialog").click();
+    }
+    assert.equal(by("tracked").textContent,"0");
+    assert.equal(errors.length,0);
+  }finally{dom.window.close();}
+});

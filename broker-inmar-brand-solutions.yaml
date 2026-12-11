@@ -1,0 +1,26 @@
+{
+  "id": "inmar-brand-solutions",
+  "name": "Inmar Brand Solutions",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-12",
+  "source": "https://www.inmar.com/about/privacy-policy/inmar-brand-solutions",
+  "notes": {
+    "en": "The privacy notice for Inmar Brand Solutions is separate from Inmar’s corporate website policy. Eligible U.S. residents can use the linked form to request deletion and consult the notice for sale or sharing opt-outs. Rights vary by state; identity verification may be required.",
+    "ar": "سياسة خصوصية Inmar Brand Solutions منفصلة عن سياسة موقع Inmar الرئيسي. يمكن للمقيمين المؤهلين في الولايات المتحدة طلب الحذف عبر النموذج ومراجعة السياسة لمعرفة خيارات منع بيع البيانات أو مشاركتها. تختلف الحقوق حسب الولاية وقد يلزم التحقق من الهوية."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://inmar.bigidprivacy.cloud/consumer/",
+      "method": "form"
+    },
+    {
+      "kind": "sale-optout",
+      "url": "https://www.inmar.com/about/privacy-policy/inmar-brand-solutions",
+      "method": "instructions"
+    }
+  ]
+}

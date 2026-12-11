@@ -1,0 +1,26 @@
+{
+  "id": "throtle",
+  "name": "Throtle",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-12",
+  "source": "https://www.throtle.io/privacy",
+  "notes": {
+    "en": "Sections XXIV onward distinguish browser or device advertising opt-outs, offline privacy requests, and deletion rights. A browser-cookie opt-out is specific to that browser and is not a deletion request. Check which options apply in your state.",
+    "ar": "توضح سياسة الخصوصية بدءًا من القسم XXIV الفرق بين إيقاف الإعلانات المخصصة في المتصفح أو على الجهاز، وطلبات الخصوصية للبيانات التي لا تعتمد على التصفح، وحق طلب الحذف. إيقاف التتبع بملف تعريف ارتباط يخص ذلك المتصفح ولا يحذف البيانات. راجع الخيارات المتاحة في ولايتك."
+  },
+  "actions": [
+    {
+      "kind": "sale-optout",
+      "url": "https://www.throtle.io/privacy",
+      "method": "instructions"
+    },
+    {
+      "kind": "deletion",
+      "url": "https://www.throtle.io/privacy",
+      "method": "instructions"
+    }
+  ]
+}

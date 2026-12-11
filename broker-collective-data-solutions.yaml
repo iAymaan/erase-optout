@@ -1,0 +1,21 @@
+{
+  "id": "collective-data-solutions",
+  "name": "Collective Data Solutions",
+  "category": "marketing",
+  "regions": [
+    "US"
+  ],
+  "verified": "2026-12-12",
+  "source": "https://www.collectivedata.io/website-visitor-privacy-policy/",
+  "notes": {
+    "en": "The official Collective form offers a combined deletion and opt-out option for data the company can match. An advertising ID matches a specific device; use only identifiers you control and only on the official site. This does not apply to every service operated by Kochava.",
+    "ar": "يوفر نموذج Collective الرسمي خيارًا يجمع بين طلب الحذف وإيقاف استخدام البيانات التي تستطيع الشركة مطابقتها. معرّف الإعلانات يخص جهازًا بعينه؛ استخدم فقط المعرّفات الخاصة بك وعلى الموقع الرسمي. لا يشمل الطلب كل خدمات Kochava."
+  },
+  "actions": [
+    {
+      "kind": "deletion",
+      "url": "https://www.collectivedata.io/opt-out-do-not-sell-request-process/",
+      "method": "form"
+    }
+  ]
+}
