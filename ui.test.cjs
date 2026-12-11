@@ -110,3 +110,45 @@ test("data access handoffs carry no input; catalog distinguishes absent provider
     assert.equal(errors.length,0);
   }finally{dom.window.close();}
 });
+
+test("UAE privacy guides appear in the UAE filter and do not claim deletion",async()=>{
+  const {w,dom,errors}=await boot();
+  const by=id=>w.document.getElementById(id);
+  try{
+    change(w,by("region"),"AE");
+    const cards=[...by("cards").querySelectorAll(".card")];
+    assert.equal(cards.length,7);
+    assert.ok(cards.some(c=>c.querySelector("h3").textContent==="Careem UAE"));
+    assert.ok(cards.every(c=>c.querySelector(".actions a").rel==="noopener noreferrer"&&!c.querySelector(".actions button")));
+    by("language").click();
+    assert.match(by("region").selectedOptions[0].textContent,/الإمارات/);
+    assert.equal(errors.length,0);
+  }finally{dom.window.close();}
+});
+
+test("due view prioritizes older active dates and omits closed or future actions",async()=>{
+  const saved=JSON.stringify({format:"erase/tracker-1",items:[
+    {id:"epsilon",kind:"sale-optout",state:"submitted",added:"2000-01-01",followUp:"2001-01-01"},
+    {id:"peopleconnect",kind:"listing",state:"verification",added:"2000-01-01",followUp:"2000-02-01"},
+    {id:"apollo",kind:"deletion",state:"submitted",added:"2000-01-01",followUp:"2100-01-01"},
+    {id:"people-data-labs",kind:"sale-optout",state:"closed",added:"2000-01-01",followUp:"2000-01-01"}
+  ]});
+  const {w,dom,errors}=await boot(saved);
+  const by=id=>w.document.getElementById(id);
+  const shown=()=>[...by("tracker-list").querySelectorAll(".track h3")].map(x=>x.textContent);
+  try{
+    assert.equal(by("tracked").textContent,"4");
+    by("tab-tracker").click();
+    assert.match(shown()[0],/PeopleConnect/);
+    by("due-only").click();
+    assert.equal(by("due-only").getAttribute("aria-pressed"),"true");
+    assert.equal(shown().length,2);
+    change(w,by("tracker-list").querySelector("input"),"2100-01-01");
+    assert.deepEqual(shown(),["Epsilon"]);
+    change(w,by("status-filter"),"closed");
+    assert.match(by("tracker-list").textContent,/No follow-ups are due/);
+    by("language").click();
+    assert.match(by("due-only").textContent,/المستحق/);
+    assert.equal(errors.length,0);
+  }finally{dom.window.close();}
+});

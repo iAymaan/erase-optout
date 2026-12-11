@@ -1,0 +1,26 @@
+{
+  "id": "company-deliveroo",
+  "name": "Deliveroo UAE",
+  "aliases": [
+    "ديليفرو",
+    "دليفرو",
+    "دليفيرو"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://deliveroo.ae/en/privacy",
+  "notes": {
+    "en": "Use the UAE privacy notice to reach the official contact form for data requests.",
+    "ar": "توضح سياسة ديليفرو الإمارات طريقة الوصول إلى نموذج التواصل بشأن البيانات."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://deliveroo.ae/en/privacy",
+      "method": "instructions"
+    }
+  ]
+}

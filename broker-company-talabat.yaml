@@ -1,0 +1,25 @@
+{
+  "id": "company-talabat",
+  "name": "talabat UAE",
+  "aliases": [
+    "طلبات",
+    "طلبات الإمارات"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://terms.talabat.com/ae/",
+  "notes": {
+    "en": "Use the UAE privacy section for data rights and the contact for exercising them.",
+    "ar": "راجع قسم الخصوصية الخاص بالإمارات لمعرفة حقوقك وطريقة تقديم الطلب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://terms.talabat.com/ae/",
+      "method": "instructions"
+    }
+  ]
+}

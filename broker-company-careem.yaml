@@ -1,0 +1,25 @@
+{
+  "id": "company-careem",
+  "name": "Careem UAE",
+  "aliases": [
+    "كريم",
+    "كريم الإمارات"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://help.careem.com/hc/en-us/articles/360047765553-How-do-I-submit-a-Subject-Access-Request-SAR-GDPR",
+  "notes": {
+    "en": "Read the official steps for requesting access or deletion. What you can request depends on where Careem processed your data.",
+    "ar": "راجع الخطوات الرسمية لطلب الاطلاع أو الحذف. تختلف الخيارات بحسب مكان معالجة بياناتك."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://help.careem.com/hc/en-us/articles/360047765553-How-do-I-submit-a-Subject-Access-Request-SAR-GDPR",
+      "method": "instructions"
+    }
+  ]
+}

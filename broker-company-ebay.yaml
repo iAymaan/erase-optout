@@ -1,0 +1,26 @@
+{
+  "id": "company-ebay",
+  "name": "eBay",
+  "aliases": [
+    "ايباي",
+    "إي باي",
+    "اي باي"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://www.ebayinc.com/company/privacy-center/privacy-contact/",
+  "notes": {
+    "en": "Use the privacy centre to ask about data. Erasure for a registered user can require closing the account.",
+    "ar": "راجع مركز الخصوصية للاستفسار عن بياناتك. قد يتطلب حذف بيانات الحساب المسجل إغلاق الحساب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.ebayinc.com/company/privacy-center/privacy-contact/",
+      "method": "instructions"
+    }
+  ]
+}

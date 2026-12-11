@@ -472,6 +472,82 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "company-canva",
+    "name": "Canva",
+    "aliases": [
+      "كانفا",
+      "كنفا"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://www.canva.com/help/legal-form/",
+    "notes": {
+      "en": "Use this official form for personal data requests or privacy questions.",
+      "ar": "استخدم هذا النموذج الرسمي لطلبات البيانات الشخصية أو الاستفسارات عن الخصوصية."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.canva.com/help/legal-form/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-careem",
+    "name": "Careem UAE",
+    "aliases": [
+      "كريم",
+      "كريم الإمارات"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://help.careem.com/hc/en-us/articles/360047765553-How-do-I-submit-a-Subject-Access-Request-SAR-GDPR",
+    "notes": {
+      "en": "Read the official steps for requesting access or deletion. What you can request depends on where Careem processed your data.",
+      "ar": "راجع الخطوات الرسمية لطلب الاطلاع أو الحذف. تختلف الخيارات بحسب مكان معالجة بياناتك."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://help.careem.com/hc/en-us/articles/360047765553-How-do-I-submit-a-Subject-Access-Request-SAR-GDPR",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-deliveroo",
+    "name": "Deliveroo UAE",
+    "aliases": [
+      "ديليفرو",
+      "دليفرو",
+      "دليفيرو"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://deliveroo.ae/en/privacy",
+    "notes": {
+      "en": "Use the UAE privacy notice to reach the official contact form for data requests.",
+      "ar": "توضح سياسة ديليفرو الإمارات طريقة الوصول إلى نموذج التواصل بشأن البيانات."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://deliveroo.ae/en/privacy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "company-discord",
     "name": "Discord",
     "aliases": [
@@ -493,6 +569,136 @@ window.PRIVACY_BROKERS = [
       {
         "kind": "privacy-guide",
         "url": "https://support.discord.com/hc/en-us/articles/360004957991-Your-Discord-Data-Package",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-dropbox",
+    "name": "Dropbox",
+    "aliases": [
+      "دروب بوكس",
+      "دروبوكس"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://help.dropbox.com/security/privacy-policy-faq",
+    "notes": {
+      "en": "The privacy guide distinguishes account deletion from other data requests and explains possible retention.",
+      "ar": "يفرّق الدليل بين إغلاق الحساب وطلبات البيانات الأخرى، ويوضح متى قد تبقى بعض البيانات."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://help.dropbox.com/security/privacy-policy-faq",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-du",
+    "name": "du UAE",
+    "aliases": [
+      "دو",
+      "دو الإمارات",
+      "du telecom"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://www.du.ae/privacypolicy",
+    "notes": {
+      "en": "Read the customer privacy notice and use the contact details under data rights. This is not caller-ID unlisting.",
+      "ar": "راجع إشعار خصوصية العملاء وطرق التواصل ضمن قسم الحقوق. هذا ليس طلب إخفاء الرقم من تطبيقات كشف المتصل."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.du.ae/privacypolicy",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-dubizzle",
+    "name": "dubizzle UAE",
+    "aliases": [
+      "دوبيزل",
+      "دبيزل"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://www.dubizzle.com/legalhub/privacy/",
+    "notes": {
+      "en": "The privacy notice describes personal data rights, including access and qualified erasure.",
+      "ar": "توضح سياسة الخصوصية حقوق الوصول إلى البيانات وطلب حذفها حيث تنطبق الشروط."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.dubizzle.com/legalhub/privacy/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-eand",
+    "name": "e& UAE · Etisalat",
+    "aliases": [
+      "اتصالات",
+      "اتصالات الإمارات",
+      "e&",
+      "eand",
+      "etisalat"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://prodnew.etisalat.ae/en/footer/privacy-policy.html",
+    "notes": {
+      "en": "Use the UAE telecom customer notice for your specific right and the e& contact route. A privacy request is not a service cancellation.",
+      "ar": "راجع إشعار خصوصية عملاء الاتصالات للحق الذي تريد ممارسته وطريقة التواصل. طلب الخصوصية لا يعني إلغاء الخدمة."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://prodnew.etisalat.ae/en/footer/privacy-policy.html",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-ebay",
+    "name": "eBay",
+    "aliases": [
+      "ايباي",
+      "إي باي",
+      "اي باي"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://www.ebayinc.com/company/privacy-center/privacy-contact/",
+    "notes": {
+      "en": "Use the privacy centre to ask about data. Erasure for a registered user can require closing the account.",
+      "ar": "راجع مركز الخصوصية للاستفسار عن بياناتك. قد يتطلب حذف بيانات الحساب المسجل إغلاق الحساب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.ebayinc.com/company/privacy-center/privacy-contact/",
         "method": "instructions"
       }
     ]
@@ -729,6 +935,31 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "company-noon",
+    "name": "noon UAE",
+    "aliases": [
+      "نون",
+      "نون الإمارات"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://www.noon.com/uae-en/privacy-policy/",
+    "notes": {
+      "en": "Read the UAE privacy policy for your data rights and the company’s privacy contact.",
+      "ar": "راجع سياسة نون الإمارات لمعرفة حقوقك وطريقة التواصل بشأن بياناتك."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://www.noon.com/uae-en/privacy-policy/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "company-nvidia",
     "name": "NVIDIA",
     "aliases": [
@@ -949,6 +1180,31 @@ window.PRIVACY_BROKERS = [
     ]
   },
   {
+    "id": "company-talabat",
+    "name": "talabat UAE",
+    "aliases": [
+      "طلبات",
+      "طلبات الإمارات"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "AE"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://terms.talabat.com/ae/",
+    "notes": {
+      "en": "Use the UAE privacy section for data rights and the contact for exercising them.",
+      "ar": "راجع قسم الخصوصية الخاص بالإمارات لمعرفة حقوقك وطريقة تقديم الطلب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://terms.talabat.com/ae/",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
     "id": "company-telegram",
     "name": "Telegram",
     "aliases": [
@@ -1025,6 +1281,32 @@ window.PRIVACY_BROKERS = [
       {
         "kind": "privacy-guide",
         "url": "https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/requesting-your-data",
+        "method": "instructions"
+      }
+    ]
+  },
+  {
+    "id": "company-uber",
+    "name": "Uber",
+    "aliases": [
+      "أوبر",
+      "اوبر",
+      "اوبر الإمارات"
+    ],
+    "category": "tech-company",
+    "regions": [
+      "GLOBAL"
+    ],
+    "verified": "2026-12-11",
+    "source": "https://help.uber.com/riders/article/submit-a-privacy-inquiry?nodeId=489292a2-27ce-42f5-9a47-d4dd017559fd",
+    "notes": {
+      "en": "Use the rider guide to find privacy controls, data downloads, or the no-account inquiry route.",
+      "ar": "استخدم دليل الركاب للوصول إلى إعدادات الخصوصية وتنزيل بياناتك أو الاستفسار دون حساب."
+    },
+    "actions": [
+      {
+        "kind": "privacy-guide",
+        "url": "https://help.uber.com/riders/article/submit-a-privacy-inquiry?nodeId=489292a2-27ce-42f5-9a47-d4dd017559fd",
         "method": "instructions"
       }
     ]

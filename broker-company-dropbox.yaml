@@ -1,0 +1,25 @@
+{
+  "id": "company-dropbox",
+  "name": "Dropbox",
+  "aliases": [
+    "دروب بوكس",
+    "دروبوكس"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://help.dropbox.com/security/privacy-policy-faq",
+  "notes": {
+    "en": "The privacy guide distinguishes account deletion from other data requests and explains possible retention.",
+    "ar": "يفرّق الدليل بين إغلاق الحساب وطلبات البيانات الأخرى، ويوضح متى قد تبقى بعض البيانات."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://help.dropbox.com/security/privacy-policy-faq",
+      "method": "instructions"
+    }
+  ]
+}

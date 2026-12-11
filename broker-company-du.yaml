@@ -1,0 +1,26 @@
+{
+  "id": "company-du",
+  "name": "du UAE",
+  "aliases": [
+    "دو",
+    "دو الإمارات",
+    "du telecom"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://www.du.ae/privacypolicy",
+  "notes": {
+    "en": "Read the customer privacy notice and use the contact details under data rights. This is not caller-ID unlisting.",
+    "ar": "راجع إشعار خصوصية العملاء وطرق التواصل ضمن قسم الحقوق. هذا ليس طلب إخفاء الرقم من تطبيقات كشف المتصل."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.du.ae/privacypolicy",
+      "method": "instructions"
+    }
+  ]
+}

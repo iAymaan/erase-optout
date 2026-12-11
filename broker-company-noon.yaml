@@ -1,0 +1,25 @@
+{
+  "id": "company-noon",
+  "name": "noon UAE",
+  "aliases": [
+    "نون",
+    "نون الإمارات"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://www.noon.com/uae-en/privacy-policy/",
+  "notes": {
+    "en": "Read the UAE privacy policy for your data rights and the company’s privacy contact.",
+    "ar": "راجع سياسة نون الإمارات لمعرفة حقوقك وطريقة التواصل بشأن بياناتك."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.noon.com/uae-en/privacy-policy/",
+      "method": "instructions"
+    }
+  ]
+}

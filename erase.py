@@ -28,7 +28,7 @@ DB_TO_WEB.update({"provider-reported-complete":"response","user-rechecked":"resp
 WEB_FILES = {"index.html","style.css","styles.css","app.js","brokers.js","core.js","favicon.svg"}
 SAFE_ID = re.compile(r"[a-z][a-z0-9-]{2,80}\Z")
 METHODS = {"form", "portal", "instructions"}
-REGIONS = {"US", "CA-US", "EU", "UK", "CH", "GLOBAL"}
+REGIONS = {"US", "CA-US", "EU", "UK", "CH", "AE", "GLOBAL"}
 
 
 def https(value):

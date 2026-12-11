@@ -1,0 +1,25 @@
+{
+  "id": "company-dubizzle",
+  "name": "dubizzle UAE",
+  "aliases": [
+    "دوبيزل",
+    "دبيزل"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://www.dubizzle.com/legalhub/privacy/",
+  "notes": {
+    "en": "The privacy notice describes personal data rights, including access and qualified erasure.",
+    "ar": "توضح سياسة الخصوصية حقوق الوصول إلى البيانات وطلب حذفها حيث تنطبق الشروط."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.dubizzle.com/legalhub/privacy/",
+      "method": "instructions"
+    }
+  ]
+}

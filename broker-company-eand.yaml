@@ -1,0 +1,28 @@
+{
+  "id": "company-eand",
+  "name": "e& UAE · Etisalat",
+  "aliases": [
+    "اتصالات",
+    "اتصالات الإمارات",
+    "e&",
+    "eand",
+    "etisalat"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "AE"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://prodnew.etisalat.ae/en/footer/privacy-policy.html",
+  "notes": {
+    "en": "Use the UAE telecom customer notice for your specific right and the e& contact route. A privacy request is not a service cancellation.",
+    "ar": "راجع إشعار خصوصية عملاء الاتصالات للحق الذي تريد ممارسته وطريقة التواصل. طلب الخصوصية لا يعني إلغاء الخدمة."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://prodnew.etisalat.ae/en/footer/privacy-policy.html",
+      "method": "instructions"
+    }
+  ]
+}

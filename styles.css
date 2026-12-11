@@ -29,3 +29,5 @@ dialog{color:var(--fg);max-width:min(36rem,calc(100% - 1.5rem));max-height:calc(
 .review-options .card h3{margin:0}.review-options .card p{margin:0 0 .5rem}.review-options .button{margin-block-start:auto;text-align:center}
 #search-scope{font-size:.9rem}.empty{background:#fff;border-radius:var(--r)}
 @media(max-width:39rem){.review-options{grid-template-columns:1fr}.review-start{margin-block:1.1rem}}
+
+.toolbar button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}

@@ -13,7 +13,7 @@
       searchScope:"Search this directory only. Enter a company name, not your name, email or phone.",hiddenByFilters:"That company is in the directory, but your filters hide it.",suggest:"Suggest a company on GitHub",suggestHint:"Share only the company name or its official privacy link. GitHub issues are public; never post personal data.",
       search:"Search by name",searchPlaceholder:"e.g. OpenAI, Facebook, Apple",region:"Region",category:"Category",goal:"Goal",any:"All",filterStatus:"Filter status",
       trackerIntro:"Your labels and follow-up dates are saved in this browser only. A submission or reply is not proof that your information was deleted.",
-      calendar:"Export calendar",export:"Export tracker",import:"Import tracker",clear:"Clear tracker",know:"Know what you’re asking for",
+      dueOnly:"Due only", noDue:"No follow-ups are due with these filters.",calendar:"Export calendar",export:"Export tracker",import:"Import tracker",clear:"Clear tracker",know:"Know what you’re asking for",
       deletion:"Data deletion","sale-optout":"Sale / sharing opt-out",listing:"Listing removal",registry:"Centralized request portal","privacy-guide":"Open privacy options","tech-company":"Tech company / service","caller-id":"Caller ID app",
       deletionExplain:"Asks a company to delete qualifying data it holds. Exceptions may apply.",
       saleExplain:"Asks a company to stop selling or sharing qualifying data. It does not erase existing records.",
@@ -35,7 +35,7 @@
       exportTip:"Calendar events do not include broker names. Your calendar provider may still receive the dates if it syncs.",
       noCalendar:"No active follow-up dates to export.",knownRegion:"Region labels summarize whom the workflow is meant for, not your legal eligibility.",
       "people-search":"People search",marketing:"Marketing / data",risk:"Risk / identity",other:"Other",form:"Official form",portal:"Official portal",instructions:"Official instructions",
-      US:"United States","CA-US":"California (US)",EU:"European Union",UK:"United Kingdom",GLOBAL:"Location varies",CA:"Canada",CH:"Switzerland",
+      US:"United States","CA-US":"California (US)",EU:"European Union",UK:"United Kingdom",GLOBAL:"Location varies",CA:"Canada",CH:"Switzerland",AE:"United Arab Emirates",
     },
     ar:{
       trackingTitle:"تقليل التتبع", trackingIntro:"تحقّق من إشارة الخصوصية GPC في متصفحك، واستخدم أدوات المتصفح نفسه لتقليل التتبع.",gpcOn:"إشارة GPC ظاهرة في هذا المتصفح.",gpcOff:"المتصفح يفيد بأن إشارة GPC غير مفعّلة.",gpcUnknown:"هذا المتصفح لا يعرض حالة GPC لهذه الصفحة.",gpcLimit:"إشارة GPC تعبّر عن تفضيلك بشأن بيع بياناتك أو مشاركتها حيث ينطبق ذلك. الإشارة لا تحظر المتتبعات، وErase يفحصها في هذه الصفحة فقط ولا يغيّر إعدادات متصفحك.",guideFirefox:"Firefox: تفعيل إشارة الخصوصية",guideSafari:"Safari: منع التتبع عبر المواقع على Mac",guideChrome:"Chrome: إدارة ملفات تعريف الارتباط للطرف الثالث",
@@ -48,7 +48,7 @@
       searchScope:"البحث داخل هذا الدليل فقط. اكتب اسم الشركة، وليس اسمك أو بريدك أو رقم هاتفك.",hiddenByFilters:"الشركة موجودة في الدليل، لكن الفلاتر الحالية تخفيها.",suggest:"اقترح إضافة شركة على GitHub",suggestHint:"اكتب اسم الشركة أو رابط الخصوصية الرسمي فقط. الاقتراحات علنية؛ لا تكتب أي بيانات شخصية.",
       search:"ابحث بالاسم",searchPlaceholder:"مثال: أوبن إيه آي، فيسبوك، آبل",region:"المنطقة",category:"الفئة",goal:"نوع الطلب",any:"الكل",filterStatus:"فرز حسب الحالة",
       trackerIntro:"يُحفظ ما تسجّله من حالات ومواعيد في هذا المتصفح فقط. إرسال الطلب أو تلقّي الرد لا يثبت حذف بياناتك.",
-      calendar:"تصدير إلى التقويم",export:"تصدير السجل",import:"استيراد سجل",clear:"مسح السجل",know:"الفرق بين أنواع الطلبات",
+      dueOnly:"المستحق فقط",noDue:"لا توجد متابعات مستحقة بهذه الفلاتر.",calendar:"تصدير إلى التقويم",export:"تصدير السجل",import:"استيراد سجل",clear:"مسح السجل",know:"الفرق بين أنواع الطلبات",
       deletion:"حذف البيانات","sale-optout":"إيقاف البيع أو المشاركة",listing:"إزالة إدراج عام",registry:"بوابة طلب موحّدة","privacy-guide":"افتح خيارات الخصوصية","tech-company":"شركة أو خدمة تقنية","caller-id":"تطبيق كشف المتصل",
       deletionExplain:"تطلب حذف البيانات التي تنطبق عليها الشروط. قد تُستثنى بعض البيانات.",
       saleExplain:"تطلب وقف بيع بيانات معيّنة أو مشاركتها. لا يحذف هذا الطلب السجلات الموجودة.",
@@ -70,7 +70,7 @@
       exportTip:"ملف التقويم لا يتضمن أسماء الوسطاء. قد تصل التواريخ لمزوّد التقويم إذا كنت تستخدم المزامنة.",
       noCalendar:"لا توجد مواعيد متابعة مفتوحة للتصدير.",knownRegion:"المنطقة هنا تصف نطاق الخدمة، ولا تثبت أهليتك القانونية.",
       "people-search":"البحث عن الأشخاص",marketing:"التسويق والبيانات",risk:"المخاطر والهوية",other:"أخرى",form:"نموذج رسمي",portal:"بوابة رسمية",instructions:"تعليمات رسمية",
-      US:"الولايات المتحدة","CA-US":"كاليفورنيا (الولايات المتحدة)",EU:"الاتحاد الأوروبي",UK:"المملكة المتحدة",GLOBAL:"بحسب الموقع",CA:"كندا",CH:"سويسرا",
+      US:"الولايات المتحدة","CA-US":"كاليفورنيا (الولايات المتحدة)",EU:"الاتحاد الأوروبي",UK:"المملكة المتحدة",GLOBAL:"بحسب الموقع",CA:"كندا",CH:"سويسرا",AE:"الإمارات العربية المتحدة",
     }
   };
   const $ = id => document.getElementById(id);
@@ -78,7 +78,7 @@
   const fromStore = (k) => {try{return localStorage.getItem(k);}catch{return null;}};
   let lang = fromStore("erase-language")==="ar" ? "ar" : "en";
   const rows = C.catalog(globalThis.PRIVACY_BROKERS);
-  let items = [], storageFailed = false, view="catalog", current=null;
+  let items = [], storageFailed = false, view="catalog", current=null, dueOnly=false;
   try {
     const saved = fromStore(C.KEY);
     if(saved) items=C.validateTracker(JSON.parse(saved),rows).items;
@@ -178,9 +178,12 @@
   }
   function renderTracker(){
     const list=$("tracker-list");list.replaceChildren();
-    const visible=items.filter(x=>!$("status-filter").value||x.state===$("status-filter").value);
+    const on=C.today(), status=$("status-filter").value;
+    const visible=items.filter(x=>(!status||x.state===status)&&(!dueOnly||C.due(x,on)))
+      .sort((a,b)=>Number(C.due(b,on))-Number(C.due(a,on))||
+        (a.followUp||"9999-12-31").localeCompare(b.followUp||"9999-12-31")||a.added.localeCompare(b.added));
     if(storageFailed)$("storage-message").textContent=t("storageError");
-    if(!visible.length){list.append(el("p",t("trackNone"),"empty"));return;}
+    if(!visible.length){list.append(el("p",t(dueOnly?"noDue":"trackNone"),"empty"));return;}
     for(const item of visible){
       const row=rows.find(r=>r.id===item.id), a=C.find(rows,item.id,item.kind);
       if(!row||!a)continue;
@@ -193,11 +196,11 @@
       const badge=el("span",t("past"),"chip due");badge.hidden=!C.due(item);
       action.addEventListener("change",()=>{
         item.state=action.value;persist();dashboard();badge.hidden=!C.due(item);
-        if($("status-filter").value)renderTracker();
+        if($("status-filter").value||dueOnly||item.followUp)renderTracker();
       });
       dateInput.addEventListener("change",()=>{
         if(dateInput.value!==""&&!C.date(dateInput.value)){dateInput.value=item.followUp;return;}
-        item.followUp=dateInput.value;persist();dashboard();badge.hidden=!C.due(item);
+        item.followUp=dateInput.value;persist();render();
       });
       const controls=el("div","","actions");
       controls.append(button(t("review"),()=>openRequest(row,a)),button(t("remove"),()=>{
@@ -255,6 +258,7 @@
   $("query").addEventListener("input",renderCatalog);
   for(const id of ["region","category","goal"])$(id).addEventListener("change",renderCatalog);
   $("status-filter").addEventListener("change",renderTracker);
+  $("due-only").addEventListener("click",()=>{dueOnly=!dueOnly;$("due-only").setAttribute("aria-pressed",String(dueOnly));renderTracker();});
   $("review-consent").addEventListener("change",syncReview);
   $("open-portal").addEventListener("click",e=>{if(!$("review-consent").checked)e.preventDefault();});
   $("close-dialog").addEventListener("click",()=>$("request-dialog").close());

@@ -1,0 +1,26 @@
+{
+  "id": "company-uber",
+  "name": "Uber",
+  "aliases": [
+    "أوبر",
+    "اوبر",
+    "اوبر الإمارات"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://help.uber.com/riders/article/submit-a-privacy-inquiry?nodeId=489292a2-27ce-42f5-9a47-d4dd017559fd",
+  "notes": {
+    "en": "Use the rider guide to find privacy controls, data downloads, or the no-account inquiry route.",
+    "ar": "استخدم دليل الركاب للوصول إلى إعدادات الخصوصية وتنزيل بياناتك أو الاستفسار دون حساب."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://help.uber.com/riders/article/submit-a-privacy-inquiry?nodeId=489292a2-27ce-42f5-9a47-d4dd017559fd",
+      "method": "instructions"
+    }
+  ]
+}

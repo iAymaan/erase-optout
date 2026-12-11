@@ -1,0 +1,25 @@
+{
+  "id": "company-canva",
+  "name": "Canva",
+  "aliases": [
+    "كانفا",
+    "كنفا"
+  ],
+  "category": "tech-company",
+  "regions": [
+    "GLOBAL"
+  ],
+  "verified": "2026-12-11",
+  "source": "https://www.canva.com/help/legal-form/",
+  "notes": {
+    "en": "Use this official form for personal data requests or privacy questions.",
+    "ar": "استخدم هذا النموذج الرسمي لطلبات البيانات الشخصية أو الاستفسارات عن الخصوصية."
+  },
+  "actions": [
+    {
+      "kind": "privacy-guide",
+      "url": "https://www.canva.com/help/legal-form/",
+      "method": "instructions"
+    }
+  ]
+}

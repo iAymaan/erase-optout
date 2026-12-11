@@ -18,6 +18,12 @@ The browser page reads the GPC signal locally and links to official browser sett
 
 Tech platforms and their services appear in a separate section. Caller ID services have their own section: public-number unlisting, account closure guidance, and personal-data deletion are different actions. Erase never asks for your phone number. These are verified company privacy resources, not data-broker labels. Search matches names in English and common Arabic aliases. The site does not search the open web or the companies’ records. Account exports, training opt-outs and account deletion are not interchangeable.
 
+## UAE privacy routes and follow-up queue
+
+Choose **United Arab Emirates** in the region filter (or run `python -m erase list --region AE`) to see guides documented for customers in the UAE. Coverage includes delivery and mobility services, marketplaces, and telecom. These are company privacy guides, not data broker records; opening one does not submit a request or establish eligibility.
+
+In **My tracker**, **Due only** shows unfinished records whose follow-up date is today or earlier, oldest date first. It combines with the status filter and updates when you change a date. It does not contact providers or send reminders by itself.
+
 ## What's new in v0.2
 
 - `python -m erase check-links --broker epsilon` explicitly checks public HTTP status without sharing personal information or following redirects. A redirect, block, or timeout is **not** verification; review those manually. No scheduled traffic is sent by this release.
