@@ -5,6 +5,9 @@
   const ID = /^[a-z0-9][a-z0-9-]{0,59}$/;
   const KEY = "erase-web-tracker-v1";
   const SCHEMA = "erase/tracker-1";
+  const SLOT_SCHEMA = "erase/tracker-2";
+  const SLOT_KEY = "erase-web-tracker-v2";
+  const SLOTS = Object.freeze(["A","B","C"]);
   const date = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "1900-01-01" && d <= "9999-12-31" && new Date(d + "T00:00:00Z").toJSON()?.slice(0, 10) === d;
   const text = (x) => typeof x === "string" ? x.trim().slice(0, 2000) : "";
   const notes = (x) => typeof x === "string" ? { en: text(x), ar: "" } : { en: text(x?.en), ar: text(x?.ar) };
@@ -30,20 +33,23 @@
     }
     return [...result.values()].sort((a,b)=>a.name.localeCompare(b.name,"en"));
   }
-  const key = (id,goal) => id + ":" + goal;
+  const key = (id,goal,slot="A") => id + ":" + goal + ":" + slot;
   const find = (all,id,goal) => all.find(x=>x.id===id)?.actions.find(x=>x.kind===goal);
   function validateTracker(raw, all) {
-    if (!raw || ![SCHEMA,"privacy-workbench/tracker-1"].includes(raw.format) || !Array.isArray(raw.items) || raw.items.length>1000) throw new Error("Invalid tracker format");
+    if (!raw || ![SCHEMA,SLOT_SCHEMA,"privacy-workbench/tracker-1"].includes(raw.format) || !Array.isArray(raw.items) || raw.items.length>1000) throw new Error("Invalid tracker format");
     const out = new Map();
     let skipped = 0;
     for (const x of raw.items) {
-      if (!x || typeof x.id!=="string" || typeof x.kind!=="string" || !find(all,x.id,x.kind) || x.kind==="privacy-guide" ||
+      const slot=x?.slot===undefined?"A":x.slot;
+      if (!SLOTS.includes(slot) || (raw.format!==SLOT_SCHEMA&&x?.slot!==undefined) || !x || typeof x.id!=="string" || typeof x.kind!=="string" || !find(all,x.id,x.kind) || x.kind==="privacy-guide" ||
           (x.kind==="registry" && find(all,x.id,x.kind).method==="instructions") ||
-          !STATES.includes(x.state) || !date(x.added) || !(x.followUp==="" || date(x.followUp)) || out.has(key(x.id,x.kind))) {
+          !STATES.includes(x.state) || !date(x.added) || !(x.followUp==="" || date(x.followUp)) || out.has(key(x.id,x.kind,slot))) {
         skipped++;
         continue;
       }
-      out.set(key(x.id,x.kind), {id:x.id,kind:x.kind,state:x.state,added:x.added,followUp:x.followUp});
+      const item={id:x.id,kind:x.kind,state:x.state,added:x.added,followUp:x.followUp};
+      if(slot!=="A")item.slot=slot;
+      out.set(key(x.id,x.kind,slot),item);
     }
     return {items:[...out.values()],skipped};
   }
@@ -105,6 +111,6 @@
     });
   }
   const gpcStatus = value => value===true?"gpcOn":value===false?"gpcOff":"gpcUnknown";
-  const api=Object.freeze({gpcStatus,KINDS,STATES,KEY,SCHEMA,date,secureURL,catalog,key,find,validateTracker,today,due,toICS,draft,filter});
+  const api=Object.freeze({gpcStatus,KINDS,STATES,KEY,SCHEMA,SLOT_KEY,SLOT_SCHEMA,SLOTS,date,secureURL,catalog,key,find,validateTracker,today,due,toICS,draft,filter});
   if(typeof module!=="undefined")module.exports=api;else root.PrivacyCore=api;
 })(globalThis);

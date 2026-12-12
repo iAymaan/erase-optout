@@ -84,3 +84,20 @@ test("privacy guides, common Arabic aliases and GPC remain separate",()=>{
   const test={id:"company-openai",kind:"privacy-guide",state:"planned",added:"2026-12-08",followUp:""};
   assert.equal(C.validateTracker({format:C.SCHEMA,items:[test]},catalog).items.length,0);
 });
+
+test("slot backups round trip without collapsing rows or exporting private labels",()=>{
+  const a=rec({state:"submitted",followUp:"2001-01-01"});
+  const b=rec({slot:"B",state:"verification",followUp:"2002-01-01",email:"not-persisted"});
+  const c=rec({slot:"C",state:"closed",followUp:"2003-01-01"});
+  const {items,skipped}=C.validateTracker({format:C.SLOT_SCHEMA,items:[a,b,c,b,rec({slot:"invalid"})]},rows);
+  assert.equal(skipped,2);
+  assert.deepEqual(items.map(x=>x.slot||"A"),["A","B","C"]);
+  assert.equal(items[1].email,undefined);
+  const copy=JSON.parse(JSON.stringify({format:C.SLOT_SCHEMA,items}));
+  assert.deepEqual(C.validateTracker(copy,rows),{items,skipped:0});
+  assert.deepEqual(C.validateTracker({format:C.SCHEMA,items:[a,b]},rows),{items:[a],skipped:1});
+  assert.equal(items.filter(x=>C.due(x,"2002-06-01")).length,2);
+  const ics=C.toICS(items,"en",new Date("2026-12-12T03:00Z"));
+  assert.equal((ics.match(/BEGIN:VEVENT/g)||[]).length,2);
+  assert.match(ics,/20010101/);assert.match(ics,/20020101/);assert.doesNotMatch(ics,/20030101|slot|not-persisted|PeopleConnect/i);
+});

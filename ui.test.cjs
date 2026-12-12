@@ -5,7 +5,7 @@ const {readFile}=require("node:fs/promises");
 const assert=require("node:assert/strict");
 const {join}=require("node:path");
 const root=__dirname;
-async function boot(saved){
+async function boot(saved, slotSaved){
   const html=await readFile(join(root,"index.html"),"utf8");
   const errors=[];
   const virtualConsole=new VirtualConsole();
@@ -21,8 +21,9 @@ async function boot(saved){
   w.URL.createObjectURL=()=> "blob:https://example.test/synthetic-blob";
   w.URL.revokeObjectURL=()=>{};
   if(saved)w.localStorage.setItem("erase-web-tracker-v1",saved);
+  if(slotSaved)w.localStorage.setItem("erase-web-tracker-v2",slotSaved);
   for(const script of w.document.querySelectorAll('script[src]')){
-    const name=script.getAttribute("src");
+    const name=script.getAttribute("src").split("?")[0];
     w.eval(await readFile(join(root,name),"utf8"));
   }
   return {w,dom,errors};
@@ -177,6 +178,52 @@ test("new US broker routes are discoverable and direct users to documented desti
       by("close-dialog").click();
     }
     assert.equal(by("tracked").textContent,"0");
+    assert.equal(errors.length,0);
+  }finally{dom.window.close();}
+});
+
+test("creates independent anonymous slots without replacing old local records",async()=>{
+  const old={id:"caller-callapp",kind:"listing",state:"submitted",added:"2000-01-01",followUp:"2003-01-01"};
+  const {w,dom,errors}=await boot(JSON.stringify({format:"erase/tracker-1",items:[old]}));
+  const by=id=>w.document.getElementById(id);
+  const select=by("request-slot");
+  try{
+    const query=by("query");query.value="CallApp";query.dispatchEvent(new w.Event("input",{bubbles:true}));
+    by("cards").querySelector(".actions button").click();
+    by("review-consent").click();
+    assert.equal(by("track-action").disabled,true);
+    for(const slot of ["B","C"]){
+      change(w,select,slot);assert.equal(by("track-action").disabled,false);
+      by("track-action").click();assert.equal(by("track-action").disabled,true);
+    }
+    by("close-dialog").click();by("tab-tracker").click();
+    const card=label=>[...by("tracker-list").querySelectorAll(".track")].find(n=>n.querySelector("p").textContent.endsWith(label));
+    change(w,card("Request B").querySelector("input"),"2001-01-01");
+    change(w,card("Request B").querySelector("select"),"verification");
+    change(w,card("Request C").querySelector("input"),"9999-01-01");
+    by("due-only").click();
+    assert.deepEqual([...by("tracker-list").querySelectorAll(".track p")].map(x=>x.textContent.split(" · ")[1]),["Request B","Request A"]);
+    change(w,card("Request B").querySelector("select"),"closed");
+    assert.equal(by("tracker-list").querySelectorAll(".track").length,1);
+    const backup=w.localStorage.getItem("erase-web-tracker-v2");
+    assert.equal(w.localStorage.getItem("erase-web-tracker-v1"),null);
+    assert.deepEqual(JSON.parse(backup).items.map(x=>[x.slot||"A",x.state,x.followUp]),[["A","submitted","2003-01-01"],["B","closed","2001-01-01"],["C","planned","9999-01-01"]]);
+    const restarted=await boot(JSON.stringify({format:"erase/tracker-1",items:[old]}),backup);
+    assert.equal(restarted.w.document.getElementById("tracked").textContent,"3");
+    restarted.dom.window.close();
+    const importFile=by("import-file");
+    Object.defineProperty(importFile,"files",{value:[{size:backup.length,text:async()=>backup}]});
+    importFile.dispatchEvent(new w.Event("change",{bubbles:true}));
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.match(by("storage-message").textContent,/0.*3/);
+    assert.equal(by("tracked").textContent,"3");
+    by("language").click();
+    assert.equal(w.document.documentElement.dir,"rtl");
+    assert.equal(select.options[1].textContent,"الطلب ب");
+    assert.ok(card("الطلب أ"));
+    by("clear").click();
+    assert.equal(JSON.parse(w.localStorage.getItem("erase-web-tracker-v2")).items.length,0);
+    assert.equal(w.localStorage.getItem("erase-web-tracker-v1"),null);
     assert.equal(errors.length,0);
   }finally{dom.window.close();}
 });

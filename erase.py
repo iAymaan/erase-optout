@@ -211,6 +211,8 @@ def browser_import(db, path, entries):
     if path.stat().st_size > 512000:
         raise ValueError("Maximum backup size is 512 KB")
     payload=json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload,dict) and payload.get("format")=="erase/tracker-2":
+        raise ValueError("Backups with parallel request slots are browser-only. Open Erase in a browser to import this file; nothing was imported.")
     if not isinstance(payload,dict) or payload.get("format") not in {"erase/tracker-1","privacy-workbench/tracker-1"}:
         raise ValueError("Unrecognized backup format")
     rows=payload.get("items")
@@ -220,6 +222,8 @@ def browser_import(db, path, entries):
     for x in rows:
         if not isinstance(x,dict):
             raise ValueError("Invalid item")
+        if "slot" in x:
+            raise ValueError("Legacy backups cannot contain request slots; nothing was imported.")
         ident,kind,state=x.get("id"),x.get("kind"),x.get("state")
         if not all(isinstance(v,str) for v in (ident,kind,state)) or ident=="california-data-broker-registry" or kind=="privacy-guide" or ident not in entries or state not in WEB_TO_DB or kind not in {a["kind"] for a in entries[ident]["actions"]}:
             raise ValueError("Unsupported broker, action or state in backup")

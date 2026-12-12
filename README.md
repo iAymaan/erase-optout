@@ -66,7 +66,8 @@ The Arabic and English UI share the same data. Use the language button in the to
 - `brokers.js`: curated provider entries and sources in plain browser-compatible JavaScript. A link check date is not confirmation of successful deletion or legal eligibility.
 - `node --test core.test.cjs`: validation/security boundaries and core workflow tests.
 - Optional DOM smoke tests: `npm install`, then `node --test *.test.cjs` (Node.js 22+). These load the real HTML entry and exercise review, links, tracker, storage, and language; they do not send requests.
-- The web tracker exports `{format:"erase/tracker-1",items:[...]}`. Entries include catalog ID, action type, workflow status, created date, and optional follow-up date. Imports merge recognized new records only and do not replace existing entries. CLI/server storage is separate from the static browser tracker unless a user explicitly uses an interoperable import/export workflow.
+- In the browser, use the local Request A/B/C slots to keep separate statuses and dates for the same provider and action. Slots are fixed labels, not personal identifiers. Existing records are treated as Request A. Nothing is sent when you change a slot.
+- Single-slot backups remain `erase/tracker-1` and are compatible with the CLI. A backup containing Request B or C uses `erase/tracker-2` and must be imported in the browser; the CLI rejects it without changing records. Imports merge by provider, action and slot without replacing existing records. Calendar exports still contain generic reminders without provider or slot names.
 
 ## Propose a directory entry
 

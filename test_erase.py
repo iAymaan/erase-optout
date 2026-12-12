@@ -1,4 +1,5 @@
 import unittest
+import json
 from contextlib import closing
 from datetime import date, timedelta
 from pathlib import Path
@@ -41,3 +42,17 @@ class EraseTest(unittest.TestCase):
             self.assertEqual(erase.list_rows(db)[0]["followup"],earlier)
             erase.update(db,1,"submitted-by-user",None,True)
             self.assertEqual(erase.due_rows(db,due),[])
+
+    def test_cli_retains_legacy_backup_and_rejects_slot_backup_without_import(self):
+        a={"id":"epsilon","kind":"deletion","state":"planned","added":"2026-12-11","followUp":""}
+        with TemporaryDirectory() as t, closing(erase.connect(Path(t)/"test.sqlite3")) as db:
+            path=Path(t)/"in.json"
+            path.write_text(json.dumps({"format":"erase/tracker-2","items":[a,dict(a,slot="B")]}))
+            with self.assertRaisesRegex(ValueError,"browser-only"):
+                erase.browser_import(db,path,erase.registry())
+            self.assertEqual(erase.list_rows(db),[])
+            path.write_text(json.dumps({"format":"erase/tracker-1","items":[a]}))
+            self.assertEqual(erase.browser_import(db,path,erase.registry()),1)
+            output=Path(t)/"out.json"
+            erase.browser_export(db,output)
+            self.assertEqual(json.loads(output.read_text()),{"format":"erase/tracker-1","items":[a]})

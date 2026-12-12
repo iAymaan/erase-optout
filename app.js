@@ -27,7 +27,7 @@
       draftLanguage:"Draft language",copy:"Copy draft",copied:"Draft copied.",copyManual:"Select the text and copy it manually.",
       source:"Official instructions",checked:"Link checked",nothing:"No match in this directory. Try another spelling or clear the filters. For U.S. data brokers, you can also check the official California directory.",clearFilters:"Clear filters",officialRegistry:"California data broker directory",techHeading:"Tech companies and services",callerHeading:"Caller ID and phone directories",brokerHeading:"Data brokers and official registries",missing:"The directory couldn’t be loaded. No unverified links are shown.",
       items:"matching sources",planned:"Planned",submitted:"Submitted",verification:"Waiting for verification",response:"Reply received",closed:"Closed by me",
-      trackedMessage:"Added as planned. Opening a portal does not mean you submitted a request.",already:"Already in your tracker.",
+      trackedMessage:"Added as planned. Opening a portal does not mean you submitted a request.",already:"This slot is already in your tracker.",slotLabel:"Local request slot (optional)",slotA:"Request A",slotB:"Request B",slotC:"Request C",
       trackNone:"No actions in this view. Pick an action in the directory and add it to your tracker.",action:"Status",follow:"Follow-up date",past:"Follow-up due",
       remove:"Remove",confirmRemove:"Remove this action from your tracker?",confirmClear:"Clear all tracked actions from this browser?",
       confirmImport:"Merge valid records from this file? Existing records will not be overwritten.",imported:"Imported",ignored:"skipped or already present",
@@ -62,7 +62,7 @@
       draftLanguage:"لغة المسودة",copy:"نسخ المسودة",copied:"تم نسخ المسودة.",copyManual:"حدّد النص وانسخه يدويًا.",
       source:"التعليمات الرسمية",checked:"آخر تحقق من الرابط",nothing:"لا توجد نتيجة في الدليل. جرّب كتابة الاسم بطريقة أخرى أو امسح الفلاتر. لوسطاء البيانات في الولايات المتحدة، جرّب سجل كاليفورنيا الرسمي.",clearFilters:"مسح الفلاتر",officialRegistry:"سجل وسطاء البيانات في كاليفورنيا",techHeading:"شركات التقنية وخدماتها",callerHeading:"كشف هوية المتصل ودلائل الأرقام",brokerHeading:"وسطاء البيانات والسجلات الرسمية",missing:"لم يُحمّل الدليل. لن نعرض روابط غير متحقّق منها.",
       items:"جهة مطابقة",planned:"مخطَّط له",submitted:"أرسلته",verification:"بانتظار التحقق",response:"وصلني رد",closed:"أغلقته بنفسي",
-      trackedMessage:"أُضيف بصفته مخطّطًا له. فتح البوابة لا يعني إرسال الطلب.",already:"هذا الإجراء موجود في السجل.",
+      trackedMessage:"أُضيف بصفته مخطّطًا له. فتح البوابة لا يعني إرسال الطلب.",already:"هذا الطلب موجود بالفعل في السجل.",slotLabel:"خانة الطلب في السجل (اختيارية)",slotA:"الطلب أ",slotB:"الطلب ب",slotC:"الطلب ج",
       trackNone:"لا توجد إجراءات في هذا العرض. اختر إجراءً من الدليل وأضفه إلى سجلك.",action:"الحالة",follow:"موعد المتابعة",past:"متابعة مستحقة",
       remove:"حذف",confirmRemove:"تحذف هذا الإجراء من السجل؟",confirmClear:"تمسح كل الإجراءات من سجل هذا المتصفح؟",
       confirmImport:"تدمج السجلات الصالحة من هذا الملف؟ لن تُستبدل السجلات الموجودة.",imported:"تم استيراد",ignored:"تُخطّي أو موجود بالفعل",
@@ -78,9 +78,10 @@
   const fromStore = (k) => {try{return localStorage.getItem(k);}catch{return null;}};
   let lang = fromStore("erase-language")==="ar" ? "ar" : "en";
   const rows = C.catalog(globalThis.PRIVACY_BROKERS);
+  let usingSlotStore = fromStore(C.SLOT_KEY)!==null;
   let items = [], storageFailed = false, view="catalog", current=null, dueOnly=false;
   try {
-    const saved = fromStore(C.KEY);
+    const saved = fromStore(usingSlotStore?C.SLOT_KEY:C.KEY);
     if(saved) items=C.validateTracker(JSON.parse(saved),rows).items;
     localStorage.length;
   }catch{ storageFailed = true; }
@@ -88,9 +89,15 @@
   const copyOf = (notes) => notes[lang] || notes.en || notes.ar || "";
   const displayDate = d => new Intl.DateTimeFormat(lang==="ar"?"ar":"en",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(d+"T00:00:00Z"));
   const digits = n => new Intl.NumberFormat(lang).format(n);
-  const data = () => ({format:C.SCHEMA,items});
+  const itemKey=x=>C.key(x.id,x.kind,x.slot);
+  const data = () => ({format:items.some(x=>x.slot)?C.SLOT_SCHEMA:C.SCHEMA,items});
   const persist = () => {
-    try{localStorage.setItem(C.KEY,JSON.stringify(data()));}catch{storageFailed=true;}
+    try{
+      const payload=data();
+      usingSlotStore ||= payload.format===C.SLOT_SCHEMA;
+      localStorage.setItem(usingSlotStore?C.SLOT_KEY:C.KEY,JSON.stringify(payload));
+      if(usingSlotStore)localStorage.removeItem(C.KEY);
+    }catch{storageFailed=true;}
     if(storageFailed)$("storage-message").textContent=t("storageError");
   };
   const el = (tag,txt="",cl="") => {
@@ -203,12 +210,12 @@
         item.followUp=dateInput.value;persist();render();
       });
       const controls=el("div","","actions");
-      controls.append(button(t("review"),()=>openRequest(row,a)),button(t("remove"),()=>{
+      controls.append(button(t("review"),()=>openRequest(row,a,item.slot)),button(t("remove"),()=>{
         if(!confirm(t("confirmRemove")))return;
-        items=items.filter(x=>C.key(x.id,x.kind)!==C.key(item.id,item.kind));persist();render();
+        items=items.filter(x=>itemKey(x)!==itemKey(item));persist();render();
       },"button danger"));
       actionLabel.append(action);dueLabel.append(dateInput);fields.append(actionLabel,dueLabel);
-      card.append(h,el("p",t(item.kind),"muted"),fields,badge,controls);
+      card.append(h,el("p",t(item.kind)+" · "+t("slot"+(item.slot||"A")),"muted"),fields,badge,controls);
       list.append(card);
     }
   }
@@ -218,8 +225,9 @@
     const portal=$("open-portal");
     if(allowed&&current)portal.href=current.action.url;else portal.removeAttribute("href");
     portal.setAttribute("aria-disabled",String(!allowed));portal.tabIndex=allowed?0:-1;
-    const exists=current&&items.some(x=>C.key(x.id,x.kind)===C.key(current.row.id,current.action.kind));
+    const exists=current&&items.some(x=>itemKey(x)===C.key(current.row.id,current.action.kind,$("request-slot").value));
     $("track-action").hidden=current?.action.kind==="registry"&&current?.action.method==="instructions";
+    $("slot-label").hidden=$("track-action").hidden;
     $("track-action").disabled=!allowed||exists||$("track-action").hidden;
     $("dialog-message").textContent=exists?t("already"):"";
   }
@@ -229,13 +237,14 @@
     $("draft-text").value=C.draft(current.row.name,current.action.kind,l);
     $("draft-text").dir=l==="ar"?"rtl":"ltr";
   }
-  function openRequest(row,action){
+  function openRequest(row,action,slot="A"){
     current={row,action};
     $("dialog-title").textContent=row.name+" · "+t(action.kind);
     $("action-notes").textContent=[t(action.method),copyOf(action.notes)].filter(Boolean).join(" · ");
     $("action-notes").dir="auto";
     $("destination").textContent=action.url;
     $("review-consent").checked=false;
+    $("request-slot").value=slot;
     $("draft-panel").hidden=action.kind==="registry";
     $("draft-panel").open=false;
     $("draft-language").value=lang;
@@ -260,11 +269,16 @@
   $("status-filter").addEventListener("change",renderTracker);
   $("due-only").addEventListener("click",()=>{dueOnly=!dueOnly;$("due-only").setAttribute("aria-pressed",String(dueOnly));renderTracker();});
   $("review-consent").addEventListener("change",syncReview);
+  $("request-slot").addEventListener("change",syncReview);
   $("open-portal").addEventListener("click",e=>{if(!$("review-consent").checked)e.preventDefault();});
   $("close-dialog").addEventListener("click",()=>$("request-dialog").close());
   $("track-action").addEventListener("click",()=>{
     if(!current||!$("review-consent").checked||$("track-action").disabled)return;
-    items.push({id:current.row.id,kind:current.action.kind,state:"planned",added:C.today(),followUp:""});
+    const slot=$("request-slot").value;
+    if(!C.SLOTS.includes(slot))return;
+    const item={id:current.row.id,kind:current.action.kind,state:"planned",added:C.today(),followUp:""};
+    if(slot!=="A")item.slot=slot;
+    items.push(item);
     persist();syncReview();render();
     $("dialog-message").textContent=t("trackedMessage");
   });
@@ -288,8 +302,8 @@
       if(file.size>200000)throw new Error("File too large");
       const {items: imported,skipped}=C.validateTracker(JSON.parse(await file.text()),rows);
       if(!confirm(t("confirmImport")))return;
-      const seen=new Set(items.map(x=>C.key(x.id,x.kind)));
-      const fresh=imported.filter(x=>!seen.has(C.key(x.id,x.kind)));
+      const seen=new Set(items.map(itemKey));
+      const fresh=imported.filter(x=>!seen.has(itemKey(x)));
       items.push(...fresh);persist();render();
       $("storage-message").textContent=t("imported")+" "+digits(fresh.length)+" · "+digits(skipped+imported.length-fresh.length)+" "+t("ignored")+(storageFailed?" "+t("storageError"):"");
     }catch{$("storage-message").textContent=t("importError");}

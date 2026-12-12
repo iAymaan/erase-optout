@@ -7,10 +7,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Erase</title>
-<link rel="stylesheet" href="styles.css">
-<script src="core.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="core.js?v=2" defer></script>
 <script src="brokers.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to main content</a>
@@ -115,6 +115,14 @@
     <p class="muted" data-t="handoffCaution">Check whom the portal accepts and what it needs. Share only the minimum required information on the official site. Do not upload identity documents here.</p>
     <div class="link-preview"><span data-t="destination">Official destination</span><bdi dir="ltr" id="destination"></bdi></div>
     <label class="check"><input type="checkbox" id="review-consent"><span data-t="reviewConsent">I reviewed the recipient and goal. I will decide what to enter and submit on the official site.</span></label>
+    <label id="slot-label">
+      <span data-t="slotLabel">Local request slot (optional)</span>
+      <select id="request-slot">
+        <option value="A" data-t="slotA">Request A</option>
+        <option value="B" data-t="slotB">Request B</option>
+        <option value="C" data-t="slotC">Request C</option>
+      </select>
+    </label>
     <div class="dialog-actions">
       <a class="button primary" id="open-portal" target="_blank" rel="noopener noreferrer" data-t="openPortal" aria-disabled="true" tabindex="-1">Open official portal</a>
       <button type="button" class="button" id="track-action" disabled data-t="addTracker">Add to tracker</button>
